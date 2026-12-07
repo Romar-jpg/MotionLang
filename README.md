@@ -68,8 +68,8 @@ mingw32-make
 
 **Build note:** `mingw32-make` builds `motionlang_semantic.exe` from `motionlang_semantic_main.c`, `motionlang_semantic.c`, and the parser modules. The temporary driver checks syntax, initializes the semantic table, and exports `Semantic_Symbol_Table.txt`. Until the statement and expression modules call the semantic APIs, the export may be empty and semantic errors will not be detected; the executable prints an integration notice and returns exit code `2` to indicate that semantic analysis is incomplete.
 
-> **NOTE:** Every time may na-change sa code, you must **COMPILE** the project first before running the executable para mag-take effect yung changes.
 
+> **NOTE:** Every time may na-change sa code, you must **COMPILE** the project first before running the executable para mag-take effect yung changes.
 ---
 
 ## 🧩 Phase 2: Syntax Analyzer Integration Guide (What to Do Next)
