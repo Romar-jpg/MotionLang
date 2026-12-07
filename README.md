@@ -1,4 +1,4 @@
-# 🏃‍♂️ MotionLang Compiler (Lexer & Syntax Analyzer)
+# 🏃‍♂️ MotionLang Compiler (Lexer, Syntax, and Semantic Analyzer)
 
 > **MotionLang** is a beginner-friendly, procedural programming language based on real-world motion and spatial actions. Replacing abstract jargon with tangible metaphors, it treats data as physical objects being gathered, transformed, stored, and routed through loops mimicking circular momentum.
 
