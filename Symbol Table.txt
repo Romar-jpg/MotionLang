@@ -21,211 +21,193 @@ DELIM_DOUBLE_QUOTE         | "                                                  
 STRING_LITERAL             | fifty                                                   | Line: 9   Col: 26 
 DELIM_DOUBLE_QUOTE         | "                                                       | Line: 9   Col: 31 
 DELIM_SEMICOLON            | ;                                                       | Line: 9   Col: 32 
-STORAGE_HOLD               | hold                                                    | Line: 11  Col: 1  
-DATA_TYPE_NUM              | num                                                     | Line: 11  Col: 6  
-IDENTIFIER                 | btob                                                    | Line: 12  Col: 10 
-COMMENT                    | # 2. DECLARATION & ARRAY SYNTAX ERRORS                  | Line: 14  Col: 1  
-COMMENT                    | # Array declaration missing size inside brackets        | Line: 15  Col: 1  
+COMMENT                    | # 2. DECLARATION & ARRAY SYNTAX ERRORS                  | Line: 11  Col: 1  
+COMMENT                    | # Array declaration missing size inside brackets        | Line: 12  Col: 1  
+STORAGE_HOLD               | hold                                                    | Line: 13  Col: 1  
+DATA_TYPE_NUM              | num                                                     | Line: 13  Col: 6  
+IDENTIFIER                 | scored                                                  | Line: 13  Col: 10 
+DELIM_LBRACKET             | [                                                       | Line: 13  Col: 16 
+DELIM_RBRACKET             | ]                                                       | Line: 13  Col: 17 
+DELIM_SEMICOLON            | ;                                                       | Line: 13  Col: 18 
+COMMENT                    | # Missing data type in declaration                      | Line: 15  Col: 1  
 STORAGE_HOLD               | hold                                                    | Line: 16  Col: 1  
-DATA_TYPE_NUM              | num                                                     | Line: 16  Col: 6  
-IDENTIFIER                 | scored                                                  | Line: 16  Col: 10 
-DELIM_LBRACKET             | [                                                       | Line: 16  Col: 16 
-DELIM_RBRACKET             | ]                                                       | Line: 16  Col: 17 
-DELIM_SEMICOLON            | ;                                                       | Line: 16  Col: 18 
-COMMENT                    | # Missing data type in declaration                      | Line: 18  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 19  Col: 1  
-IDENTIFIER                 | missing_type                                            | Line: 19  Col: 6  
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 19  Col: 19 
-INTEGER_LITERAL            | 10                                                      | Line: 19  Col: 21 
-DELIM_SEMICOLON            | ;                                                       | Line: 19  Col: 23 
-COMMENT                    | # 3. MALFORMED EXPRESSIONS & OPERATOR SEQUENCES         | Line: 21  Col: 1  
-COMMENT                    | # Whitespace splitting an identifier (unexpected        | Line: 22  Col: 1  
+IDENTIFIER                 | missing_type                                            | Line: 16  Col: 6  
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 16  Col: 19 
+INTEGER_LITERAL            | 10                                                      | Line: 16  Col: 21 
+DELIM_SEMICOLON            | ;                                                       | Line: 16  Col: 23 
+COMMENT                    | # 3. MALFORMED EXPRESSIONS & OPERATOR SEQUENCES         | Line: 18  Col: 1  
+COMMENT                    | # Whitespace splitting an identifier (unexpected        | Line: 19  Col: 1  
                            | 'score' after 'box')                                    |
+STORAGE_HOLD               | hold                                                    | Line: 20  Col: 1  
+DATA_TYPE_NUM              | num                                                     | Line: 20  Col: 6  
+IDENTIFIER                 | box                                                     | Line: 20  Col: 10 
+IDENTIFIER                 | score                                                   | Line: 20  Col: 14 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 20  Col: 20 
+INTEGER_LITERAL            | 50                                                      | Line: 20  Col: 22 
+DELIM_SEMICOLON            | ;                                                       | Line: 20  Col: 24 
+COMMENT                    | # Consecutive binary operators and bad number           | Line: 22  Col: 1  
 STORAGE_HOLD               | hold                                                    | Line: 23  Col: 1  
 DATA_TYPE_NUM              | num                                                     | Line: 23  Col: 6  
-IDENTIFIER                 | box                                                     | Line: 23  Col: 10 
-IDENTIFIER                 | score                                                   | Line: 23  Col: 14 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 23  Col: 20 
-INTEGER_LITERAL            | 50                                                      | Line: 23  Col: 22 
-DELIM_SEMICOLON            | ;                                                       | Line: 23  Col: 24 
-COMMENT                    | # Consecutive binary operators and bad number           | Line: 25  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 26  Col: 1  
-DATA_TYPE_NUM              | num                                                     | Line: 26  Col: 6  
-IDENTIFIER                 | bad_math                                                | Line: 26  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 26  Col: 19 
-INTEGER_LITERAL            | 10                                                      | Line: 26  Col: 21 
-OPERATOR_PLUS              | +                                                       | Line: 26  Col: 24 
-OPERATOR_MULTIPLY          | *                                                       | Line: 26  Col: 26 
-INTEGER_LITERAL            | 5                                                       | Line: 26  Col: 28 
-DELIM_SEMICOLON            | ;                                                       | Line: 26  Col: 29 
+IDENTIFIER                 | bad_math                                                | Line: 23  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 23  Col: 19 
+INTEGER_LITERAL            | 10                                                      | Line: 23  Col: 21 
+OPERATOR_PLUS              | +                                                       | Line: 23  Col: 24 
+OPERATOR_MULTIPLY          | *                                                       | Line: 23  Col: 26 
+INTEGER_LITERAL            | 5                                                       | Line: 23  Col: 28 
+DELIM_SEMICOLON            | ;                                                       | Line: 23  Col: 29 
+STORAGE_HOLD               | hold                                                    | Line: 24  Col: 1  
+DATA_TYPE_NUM              | num                                                     | Line: 24  Col: 6  
+IDENTIFIER                 | bad_nums                                                | Line: 24  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 24  Col: 19 
+LEXICAL_ERROR              | 12.34.56                                                | Line: 24  Col: 21 
+DELIM_SEMICOLON            | ;                                                       | Line: 24  Col: 29 
+COMMENT                    | # Invalid compound operator sequences                   | Line: 26  Col: 1  
 STORAGE_HOLD               | hold                                                    | Line: 27  Col: 1  
 DATA_TYPE_NUM              | num                                                     | Line: 27  Col: 6  
-IDENTIFIER                 | bad_nums                                                | Line: 27  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 27  Col: 19 
-LEXICAL_ERROR              | 12.34.56                                                | Line: 27  Col: 21 
-DELIM_SEMICOLON            | ;                                                       | Line: 27  Col: 29 
-COMMENT                    | # Invalid compound operator sequences                   | Line: 29  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 30  Col: 1  
-DATA_TYPE_NUM              | num                                                     | Line: 30  Col: 6  
-IDENTIFIER                 | false_logic                                             | Line: 30  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 30  Col: 22 
-INTEGER_LITERAL            | 10                                                      | Line: 30  Col: 24 
-RELATIONAL_EQUAL           | ==                                                      | Line: 30  Col: 27 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 30  Col: 29 
-INTEGER_LITERAL            | 5                                                       | Line: 30  Col: 31 
-DELIM_SEMICOLON            | ;                                                       | Line: 30  Col: 32 
+IDENTIFIER                 | false_logic                                             | Line: 27  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 27  Col: 22 
+INTEGER_LITERAL            | 10                                                      | Line: 27  Col: 24 
+RELATIONAL_EQUAL           | ==                                                      | Line: 27  Col: 27 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 27  Col: 29 
+INTEGER_LITERAL            | 5                                                       | Line: 27  Col: 31 
+DELIM_SEMICOLON            | ;                                                       | Line: 27  Col: 32 
+STORAGE_HOLD               | hold                                                    | Line: 28  Col: 1  
+DATA_TYPE_NUM              | num                                                     | Line: 28  Col: 6  
+IDENTIFIER                 | bad_not                                                 | Line: 28  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 28  Col: 18 
+INTEGER_LITERAL            | 10                                                      | Line: 28  Col: 20 
+LOGICAL_NOT                | !                                                       | Line: 28  Col: 23 
+INTEGER_LITERAL            | 2                                                       | Line: 28  Col: 25 
+DELIM_SEMICOLON            | ;                                                       | Line: 28  Col: 26 
+COMMENT                    | # Unclosed parenthesis in expression                    | Line: 30  Col: 1  
 STORAGE_HOLD               | hold                                                    | Line: 31  Col: 1  
 DATA_TYPE_NUM              | num                                                     | Line: 31  Col: 6  
-IDENTIFIER                 | bad_not                                                 | Line: 31  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 31  Col: 18 
-INTEGER_LITERAL            | 10                                                      | Line: 31  Col: 20 
-LOGICAL_NOT                | !                                                       | Line: 31  Col: 23 
-INTEGER_LITERAL            | 2                                                       | Line: 31  Col: 25 
-DELIM_SEMICOLON            | ;                                                       | Line: 31  Col: 26 
-COMMENT                    | # Unclosed parenthesis in expression                    | Line: 33  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 34  Col: 1  
-DATA_TYPE_NUM              | num                                                     | Line: 34  Col: 6  
-IDENTIFIER                 | unclosed_paren                                          | Line: 34  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 34  Col: 25 
-DELIM_LPAREN               | (                                                       | Line: 34  Col: 27 
-INTEGER_LITERAL            | 5                                                       | Line: 34  Col: 28 
-OPERATOR_PLUS              | +                                                       | Line: 34  Col: 30 
-INTEGER_LITERAL            | 3                                                       | Line: 34  Col: 32 
-DELIM_SEMICOLON            | ;                                                       | Line: 34  Col: 33 
-COMMENT                    | # 4. INPUT (grab) & OUTPUT (emit) SYNTAX ERRORS         | Line: 36  Col: 1  
-COMMENT                    | # 'grab' requires prompt("...") on the right-hand side  | Line: 37  Col: 1  
-KEYWORD_GRAB               | grab                                                    | Line: 38  Col: 1  
-IDENTIFIER                 | age                                                     | Line: 38  Col: 6  
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 38  Col: 10 
-INTEGER_LITERAL            | 25                                                      | Line: 38  Col: 12 
-DELIM_SEMICOLON            | ;                                                       | Line: 38  Col: 14 
-COMMENT                    | # 'emit' missing expression before semicolon            | Line: 40  Col: 1  
-KEYWORD_EMIT               | emit                                                    | Line: 41  Col: 1  
-DELIM_SEMICOLON            | ;                                                       | Line: 41  Col: 6  
-COMMENT                    | # 5. CONDITIONAL (if / else if / else) ERRORS           | Line: 43  Col: 1  
-COMMENT                    | # Missing parentheses around condition                  | Line: 44  Col: 1  
-KEYWORD_IF                 | if                                                      | Line: 45  Col: 1  
-IDENTIFIER                 | age                                                     | Line: 45  Col: 4  
-RELATIONAL_GREATEREQUAL    | >=                                                      | Line: 45  Col: 8  
-INTEGER_LITERAL            | 18                                                      | Line: 45  Col: 11 
-DELIM_LBRACE               | {                                                       | Line: 45  Col: 14 
-KEYWORD_EMIT               | emit                                                    | Line: 46  Col: 5  
-DELIM_DOUBLE_QUOTE         | "                                                       | Line: 46  Col: 10 
-STRING_LITERAL             | Missing parens                                          | Line: 46  Col: 11 
-DELIM_DOUBLE_QUOTE         | "                                                       | Line: 46  Col: 25 
-DELIM_SEMICOLON            | ;                                                       | Line: 46  Col: 26 
-DELIM_RBRACE               | }                                                       | Line: 47  Col: 1  
-COMMENT                    | # Orphan 'else' with no preceding 'if'                  | Line: 49  Col: 1  
-KEYWORD_ELSE               | else                                                    | Line: 50  Col: 1  
-DELIM_LBRACE               | {                                                       | Line: 50  Col: 6  
-KEYWORD_EMIT               | emit                                                    | Line: 51  Col: 5  
-DELIM_DOUBLE_QUOTE         | "                                                       | Line: 51  Col: 10 
-STRING_LITERAL             | Orphan else                                             | Line: 51  Col: 11 
-DELIM_DOUBLE_QUOTE         | "                                                       | Line: 51  Col: 22 
-DELIM_SEMICOLON            | ;                                                       | Line: 51  Col: 23 
-DELIM_RBRACE               | }                                                       | Line: 52  Col: 1  
-COMMENT                    | # 6. LOOP (spin) & FLOW CONTROL (halt / skip / return)  | Line: 54  Col: 1  
+IDENTIFIER                 | unclosed_paren                                          | Line: 31  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 31  Col: 25 
+DELIM_LPAREN               | (                                                       | Line: 31  Col: 27 
+INTEGER_LITERAL            | 5                                                       | Line: 31  Col: 28 
+OPERATOR_PLUS              | +                                                       | Line: 31  Col: 30 
+INTEGER_LITERAL            | 3                                                       | Line: 31  Col: 32 
+DELIM_SEMICOLON            | ;                                                       | Line: 31  Col: 33 
+COMMENT                    | # 4. INPUT (grab) & OUTPUT (emit) SYNTAX ERRORS         | Line: 33  Col: 1  
+COMMENT                    | # 'grab' requires prompt("...") on the right-hand side  | Line: 34  Col: 1  
+KEYWORD_GRAB               | grab                                                    | Line: 35  Col: 1  
+IDENTIFIER                 | age                                                     | Line: 35  Col: 6  
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 35  Col: 10 
+INTEGER_LITERAL            | 25                                                      | Line: 35  Col: 12 
+DELIM_SEMICOLON            | ;                                                       | Line: 35  Col: 14 
+COMMENT                    | # 'emit' missing expression before semicolon            | Line: 37  Col: 1  
+KEYWORD_EMIT               | emit                                                    | Line: 38  Col: 1  
+DELIM_SEMICOLON            | ;                                                       | Line: 38  Col: 6  
+COMMENT                    | # 5. CONDITIONAL (if / else if / else) ERRORS           | Line: 40  Col: 1  
+COMMENT                    | # Missing parentheses around condition                  | Line: 41  Col: 1  
+KEYWORD_IF                 | if                                                      | Line: 42  Col: 1  
+IDENTIFIER                 | age                                                     | Line: 42  Col: 4  
+RELATIONAL_GREATEREQUAL    | >=                                                      | Line: 42  Col: 8  
+INTEGER_LITERAL            | 18                                                      | Line: 42  Col: 11 
+DELIM_LBRACE               | {                                                       | Line: 42  Col: 14 
+KEYWORD_EMIT               | emit                                                    | Line: 43  Col: 5  
+DELIM_DOUBLE_QUOTE         | "                                                       | Line: 43  Col: 10 
+STRING_LITERAL             | Missing parens                                          | Line: 43  Col: 11 
+DELIM_DOUBLE_QUOTE         | "                                                       | Line: 43  Col: 25 
+DELIM_SEMICOLON            | ;                                                       | Line: 43  Col: 26 
+DELIM_RBRACE               | }                                                       | Line: 44  Col: 1  
+COMMENT                    | # Orphan 'else' with no preceding 'if'                  | Line: 46  Col: 1  
+KEYWORD_ELSE               | else                                                    | Line: 47  Col: 1  
+DELIM_LBRACE               | {                                                       | Line: 47  Col: 6  
+KEYWORD_EMIT               | emit                                                    | Line: 48  Col: 5  
+DELIM_DOUBLE_QUOTE         | "                                                       | Line: 48  Col: 10 
+STRING_LITERAL             | Orphan else                                             | Line: 48  Col: 11 
+DELIM_DOUBLE_QUOTE         | "                                                       | Line: 48  Col: 22 
+DELIM_SEMICOLON            | ;                                                       | Line: 48  Col: 23 
+DELIM_RBRACE               | }                                                       | Line: 49  Col: 1  
+COMMENT                    | # 6. LOOP (spin) & FLOW CONTROL (halt / skip / return)  | Line: 51  Col: 1  
                            | ERRORS                                                  |
-COMMENT                    | # Wrong noise word ('do' instead of 'times')            | Line: 55  Col: 1  
-KEYWORD_SPIN               | spin                                                    | Line: 56  Col: 1  
-DELIM_LPAREN               | (                                                       | Line: 56  Col: 6  
-IDENTIFIER                 | age                                                     | Line: 56  Col: 7  
-RELATIONAL_LESS            | <                                                       | Line: 56  Col: 11 
-INTEGER_LITERAL            | 25                                                      | Line: 56  Col: 13 
-IDENTIFIER                 | do                                                      | Line: 56  Col: 16 
-DELIM_RPAREN               | )                                                       | Line: 56  Col: 18 
-DELIM_LBRACE               | {                                                       | Line: 56  Col: 20 
-KEYWORD_SKIP               | skip                                                    | Line: 58  Col: 5  
-KEYWORD_HALT               | halt                                                    | Line: 60  Col: 5  
-DELIM_RBRACE               | }                                                       | Line: 61  Col: 1  
-COMMENT                    | # Empty loop header                                     | Line: 63  Col: 1  
-KEYWORD_SPIN               | spin                                                    | Line: 64  Col: 1  
-DELIM_LPAREN               | (                                                       | Line: 64  Col: 6  
-DELIM_RPAREN               | )                                                       | Line: 64  Col: 7  
-DELIM_LBRACE               | {                                                       | Line: 64  Col: 9  
-KEYWORD_EMIT               | emit                                                    | Line: 65  Col: 5  
-DELIM_DOUBLE_QUOTE         | "                                                       | Line: 65  Col: 10 
-STRING_LITERAL             | Empty spin                                              | Line: 65  Col: 11 
-DELIM_DOUBLE_QUOTE         | "                                                       | Line: 65  Col: 21 
-DELIM_SEMICOLON            | ;                                                       | Line: 65  Col: 22 
-DELIM_RBRACE               | }                                                       | Line: 66  Col: 1  
-COMMENT                    | # 7. ROUTINE DECLARATION ERRORS                         | Line: 68  Col: 1  
-COMMENT                    | # Parameter 'a' missing its data type                   | Line: 69  Col: 1  
-KEYWORD_ROUTINE            | routine                                                 | Line: 70  Col: 1  
-IDENTIFIER                 | compute_bonus                                           | Line: 70  Col: 9  
-DELIM_LPAREN               | (                                                       | Line: 70  Col: 22 
-IDENTIFIER                 | a                                                       | Line: 70  Col: 23 
-DELIM_COMMA                | ,                                                       | Line: 70  Col: 24 
-DATA_TYPE_DEC              | dec                                                     | Line: 70  Col: 26 
-IDENTIFIER                 | multiplier                                              | Line: 70  Col: 30 
-DELIM_RPAREN               | )                                                       | Line: 70  Col: 40 
-DELIM_LBRACE               | {                                                       | Line: 70  Col: 42 
-KEYWORD_RETURN             | return                                                  | Line: 71  Col: 5  
-IDENTIFIER                 | multiplier                                              | Line: 72  Col: 12 
-DELIM_RBRACE               | }                                                       | Line: 73  Col: 1  
-COMMENT                    | # 8. LEXICAL ERROR TOKENS HANDLED BY PARSER             | Line: 75  Col: 1  
-                           | (TOKEN_UNKNOWN)                                         |
+COMMENT                    | # Wrong noise word ('do' instead of 'times')            | Line: 52  Col: 1  
+KEYWORD_SPIN               | spin                                                    | Line: 53  Col: 1  
+DELIM_LPAREN               | (                                                       | Line: 53  Col: 6  
+IDENTIFIER                 | age                                                     | Line: 53  Col: 7  
+RELATIONAL_LESS            | <                                                       | Line: 53  Col: 11 
+INTEGER_LITERAL            | 25                                                      | Line: 53  Col: 13 
+IDENTIFIER                 | do                                                      | Line: 53  Col: 16 
+DELIM_RPAREN               | )                                                       | Line: 53  Col: 18 
+DELIM_LBRACE               | {                                                       | Line: 53  Col: 20 
+KEYWORD_SKIP               | skip                                                    | Line: 55  Col: 5  
+KEYWORD_HALT               | halt                                                    | Line: 57  Col: 5  
+DELIM_RBRACE               | }                                                       | Line: 58  Col: 1  
+COMMENT                    | # Empty loop header                                     | Line: 60  Col: 1  
+KEYWORD_SPIN               | spin                                                    | Line: 61  Col: 1  
+DELIM_LPAREN               | (                                                       | Line: 61  Col: 6  
+DELIM_RPAREN               | )                                                       | Line: 61  Col: 7  
+DELIM_LBRACE               | {                                                       | Line: 61  Col: 9  
+KEYWORD_EMIT               | emit                                                    | Line: 62  Col: 5  
+DELIM_DOUBLE_QUOTE         | "                                                       | Line: 62  Col: 10 
+STRING_LITERAL             | Empty spin                                              | Line: 62  Col: 11 
+DELIM_DOUBLE_QUOTE         | "                                                       | Line: 62  Col: 21 
+DELIM_SEMICOLON            | ;                                                       | Line: 62  Col: 22 
+DELIM_RBRACE               | }                                                       | Line: 63  Col: 1  
+COMMENT                    | # 8. LEXICAL ERROR TOKENS                               | Line: 65  Col: 1  
+STORAGE_HOLD               | hold                                                    | Line: 66  Col: 1  
+DATA_TYPE_NUM              | num                                                     | Line: 66  Col: 6  
+LEXICAL_ERROR              | _counter                                                | Line: 66  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 66  Col: 19 
+INTEGER_LITERAL            | 0                                                       | Line: 66  Col: 21 
+DELIM_SEMICOLON            | ;                                                       | Line: 66  Col: 22 
+STORAGE_HOLD               | hold                                                    | Line: 67  Col: 1  
+DATA_TYPE_DEC              | dec                                                     | Line: 67  Col: 6  
+LEXICAL_ERROR              | box1                                                    | Line: 67  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 67  Col: 15 
+DECIMAL_LITERAL            | 15.5                                                    | Line: 67  Col: 17 
+DELIM_SEMICOLON            | ;                                                       | Line: 67  Col: 21 
+STORAGE_HOLD               | hold                                                    | Line: 68  Col: 1  
+DATA_TYPE_DEC              | dec                                                     | Line: 68  Col: 6  
+IDENTIFIER                 | avg_score                                               | Line: 68  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 68  Col: 20 
+LEXICAL_ERROR              | 45.                                                     | Line: 68  Col: 22 
+DELIM_SEMICOLON            | ;                                                       | Line: 68  Col: 25 
+STORAGE_HOLD               | hold                                                    | Line: 69  Col: 1  
+DATA_TYPE_TEXT             | text                                                    | Line: 69  Col: 6  
+IDENTIFIER                 | money                                                   | Line: 69  Col: 11 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 69  Col: 17 
+LEXICAL_ERROR              | 500$                                                    | Line: 69  Col: 19 
+DELIM_SEMICOLON            | ;                                                       | Line: 69  Col: 23 
+STORAGE_HOLD               | hold                                                    | Line: 70  Col: 1  
+DATA_TYPE_NUM              | num                                                     | Line: 70  Col: 6  
+IDENTIFIER                 | error_num                                               | Line: 70  Col: 10 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 70  Col: 20 
+LEXICAL_ERROR              | 123a45                                                  | Line: 70  Col: 22 
+DELIM_SEMICOLON            | ;                                                       | Line: 70  Col: 28 
+COMMENT                    | # 4. Unterminated Literals & Boundary Violations        | Line: 72  Col: 1  
+STORAGE_HOLD               | hold                                                    | Line: 73  Col: 1  
+DATA_TYPE_TEXT             | text                                                    | Line: 73  Col: 6  
+IDENTIFIER                 | open_string                                             | Line: 73  Col: 11 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 73  Col: 23 
+DELIM_DOUBLE_QUOTE         | "                                                       | Line: 73  Col: 25 
+LEXICAL_ERROR              | Unterminated string                                     | Line: 73  Col: 26 
+COMMENT                    | # Empty character                                       | Line: 75  Col: 1  
 STORAGE_HOLD               | hold                                                    | Line: 76  Col: 1  
-DATA_TYPE_NUM              | num                                                     | Line: 76  Col: 6  
-LEXICAL_ERROR              | _counter                                                | Line: 76  Col: 10 
+DATA_TYPE_CHAR             | char                                                    | Line: 76  Col: 6  
+IDENTIFIER                 | no_char                                                 | Line: 76  Col: 11 
 ASSIGNMENT_OPERATOR        | =                                                       | Line: 76  Col: 19 
-INTEGER_LITERAL            | 0                                                       | Line: 76  Col: 21 
-DELIM_SEMICOLON            | ;                                                       | Line: 76  Col: 22 
-STORAGE_HOLD               | hold                                                    | Line: 77  Col: 1  
-DATA_TYPE_DEC              | dec                                                     | Line: 77  Col: 6  
-LEXICAL_ERROR              | box1                                                    | Line: 77  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 77  Col: 15 
-DECIMAL_LITERAL            | 15.5                                                    | Line: 77  Col: 17 
-DELIM_SEMICOLON            | ;                                                       | Line: 77  Col: 21 
-STORAGE_HOLD               | hold                                                    | Line: 78  Col: 1  
-DATA_TYPE_DEC              | dec                                                     | Line: 78  Col: 6  
-IDENTIFIER                 | avg_score                                               | Line: 78  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 78  Col: 20 
-LEXICAL_ERROR              | 45.                                                     | Line: 78  Col: 22 
-DELIM_SEMICOLON            | ;                                                       | Line: 78  Col: 25 
+DELIM_SINGLE_QUOTE         | '                                                       | Line: 76  Col: 21 
+LEXICAL_ERROR              | Empty character literal                                 | Line: 76  Col: 22 
+DELIM_SINGLE_QUOTE         | '                                                       | Line: 76  Col: 22 
+DELIM_SEMICOLON            | ;                                                       | Line: 76  Col: 23 
+COMMENT                    | # Multi-character literal inside single quotes          | Line: 78  Col: 1  
 STORAGE_HOLD               | hold                                                    | Line: 79  Col: 1  
-DATA_TYPE_TEXT             | text                                                    | Line: 79  Col: 6  
-IDENTIFIER                 | money                                                   | Line: 79  Col: 11 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 79  Col: 17 
-LEXICAL_ERROR              | 500$                                                    | Line: 79  Col: 19 
-DELIM_SEMICOLON            | ;                                                       | Line: 79  Col: 23 
-STORAGE_HOLD               | hold                                                    | Line: 80  Col: 1  
-DATA_TYPE_NUM              | num                                                     | Line: 80  Col: 6  
-IDENTIFIER                 | error_num                                               | Line: 80  Col: 10 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 80  Col: 20 
-LEXICAL_ERROR              | 123a45                                                  | Line: 80  Col: 22 
-DELIM_SEMICOLON            | ;                                                       | Line: 80  Col: 28 
-COMMENT                    | # 4. Unterminated Literals & Boundary Violations        | Line: 82  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 83  Col: 1  
-DATA_TYPE_TEXT             | text                                                    | Line: 83  Col: 6  
-IDENTIFIER                 | open_string                                             | Line: 83  Col: 11 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 83  Col: 23 
-DELIM_DOUBLE_QUOTE         | "                                                       | Line: 83  Col: 25 
-LEXICAL_ERROR              | Unterminated string                                     | Line: 83  Col: 26 
-COMMENT                    | # Empty character                                       | Line: 85  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 86  Col: 1  
-DATA_TYPE_CHAR             | char                                                    | Line: 86  Col: 6  
-IDENTIFIER                 | no_char                                                 | Line: 86  Col: 11 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 86  Col: 19 
-DELIM_SINGLE_QUOTE         | '                                                       | Line: 86  Col: 21 
-LEXICAL_ERROR              | Empty character literal                                 | Line: 86  Col: 22 
-DELIM_SINGLE_QUOTE         | '                                                       | Line: 86  Col: 22 
-DELIM_SEMICOLON            | ;                                                       | Line: 86  Col: 23 
-COMMENT                    | # Multi-character literal inside single quotes          | Line: 88  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 89  Col: 1  
-DATA_TYPE_CHAR             | char                                                    | Line: 89  Col: 6  
-IDENTIFIER                 | multi_char                                              | Line: 89  Col: 11 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 89  Col: 22 
-DELIM_SINGLE_QUOTE         | '                                                       | Line: 89  Col: 24 
-LEXICAL_ERROR              | Multi-character literal                                 | Line: 89  Col: 25 
-DELIM_SINGLE_QUOTE         | '                                                       | Line: 89  Col: 28 
-DELIM_SEMICOLON            | ;                                                       | Line: 89  Col: 29 
-COMMENT                    | # Unterminated character using single quote             | Line: 91  Col: 1  
-STORAGE_HOLD               | hold                                                    | Line: 92  Col: 1  
-DATA_TYPE_CHAR             | char                                                    | Line: 92  Col: 6  
-IDENTIFIER                 | open_char                                               | Line: 92  Col: 11 
-ASSIGNMENT_OPERATOR        | =                                                       | Line: 92  Col: 21 
-DELIM_SINGLE_QUOTE         | '                                                       | Line: 92  Col: 23 
-LEXICAL_ERROR              | Unterminated string                                     | Line: 92  Col: 24 
-END_OF_FILE                | EOF                                                     | Line: 92  Col: 25 
+DATA_TYPE_CHAR             | char                                                    | Line: 79  Col: 6  
+IDENTIFIER                 | multi_char                                              | Line: 79  Col: 11 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 79  Col: 22 
+DELIM_SINGLE_QUOTE         | '                                                       | Line: 79  Col: 24 
+LEXICAL_ERROR              | Multi-character literal                                 | Line: 79  Col: 25 
+DELIM_SINGLE_QUOTE         | '                                                       | Line: 79  Col: 28 
+DELIM_SEMICOLON            | ;                                                       | Line: 79  Col: 29 
+COMMENT                    | # Unterminated character using single quote             | Line: 81  Col: 1  
+STORAGE_HOLD               | hold                                                    | Line: 82  Col: 1  
+DATA_TYPE_CHAR             | char                                                    | Line: 82  Col: 6  
+IDENTIFIER                 | open_char                                               | Line: 82  Col: 11 
+ASSIGNMENT_OPERATOR        | =                                                       | Line: 82  Col: 21 
+DELIM_SINGLE_QUOTE         | '                                                       | Line: 82  Col: 23 
+LEXICAL_ERROR              | Unterminated string                                     | Line: 82  Col: 24 
+END_OF_FILE                | EOF                                                     | Line: 82  Col: 25 
 ====================================================================================================================

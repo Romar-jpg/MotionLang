@@ -1,0 +1,18 @@
+[# Syntactically valid input with semantic errors for Phase 3 testing. #]
+
+hold num count;
+hold num wrong_type = "not a number";
+hold num repeated;
+hold num repeated;
+
+unknown_target = 10;
+emit unknown_output;
+grab unknown_input = prompt("Enter a value: ");
+
+if (count) {
+    emit "A num variable is not a flag condition.";
+}
+
+spin (count) {
+    emit "A num variable is not a flag loop condition.";
+}
