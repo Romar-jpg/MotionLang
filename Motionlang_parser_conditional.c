@@ -1,24 +1,17 @@
 #include "motionlang_parser.h"
 
-/*
- * CONDITIONALS
- *
- * <if_stmt>   -> "If" <cond_body>
- *                { ( "Else If" | "Else" "If" ) <cond_body> }
- *                [ "Else" <block> ]
- * <cond_body> -> <expr> [ "then" ] <block>
- *
- * (TOKEN_ELSE_IF is the lexer's single "Else If" token. A separate
- *  TOKEN_ELSE followed by TOKEN_IF is also accepted.)
- *
- * Error convention (same as parse_assign_stmt):
- *   - parse_expr() / consume() only FLAG the error (panic_mode = 1).
- *   - Whoever sees panic_mode still set calls recover() ONCE and returns.
- *   - If a nested call (parse_block) already recovered, panic_mode is
- *     back to 0, so we carry on and do not skip extra tokens.
- *   - A broken header (bad condition / wrong noise word) skips its whole
- *     block, so the Else branches after it are still parsed normally.
- */
+#ifndef EVAL_EXPR_TYPE
+#define EVAL_EXPR_TYPE(p, call) ((void)(call), SEM_TYPE_ERROR)
+#endif
+
+static Token last_consumed_token(const Parser *parser) {
+    if (parser != NULL && parser->tokens != NULL && parser->current > 0 &&
+        parser->current <= parser->count) {
+        return parser->tokens[parser->current - 1];
+    }
+    Token fallback = {TOKEN_UNKNOWN, NULL, 0, 0};
+    return fallback;
+}
 
 // Error resync for a broken HEADER (condition / init / step / wrong noise word).
 // Skips ahead to the block that belongs to the statement and skips the whole
@@ -55,10 +48,17 @@ static void skip_control_block(Parser *parser, int stop_at_semicolon) {
 // Returns 1 if parsing of the if-statement can continue (Else branches etc.),
 // 0 if we must stop (block failed and panic mode is still set).
 static int parse_cond_body(Parser *parser) {
-    parse_expr(parser);                       // the condition
+    SemanticTable *sem = parser->semantic;
+
+    SemanticType cond_type = EVAL_EXPR_TYPE(parser, parse_expr(parser)); // the condition
     if (parser->panic_mode) {
         skip_control_block(parser, 1);
         return 1;
+    }
+
+    if (sem != NULL) {
+        Token cond_tok = last_consumed_token(parser);
+        semantic_require_condition(sem, cond_type, cond_tok.line, cond_tok.column);
     }
 
     accept_noise(parser, "then");             // optional noise word
@@ -69,13 +69,18 @@ static int parse_cond_body(Parser *parser) {
         return 1;
     }
 
+    if (sem != NULL) semantic_enter_scope(sem);
     parse_block(parser);                      // { ... }
+    if (sem != NULL) semantic_leave_scope(sem);
+
     if (parser->panic_mode) return 0;         // block could not recover itself
 
     return 1;
 }
 
 void parse_if_stmt(Parser *parser) {
+    SemanticTable *sem = parser->semantic;
+
     // 1. "If"
     if (!consume(parser, TOKEN_IF, "Expected 'If'.")) {
         recover(parser);
@@ -107,7 +112,10 @@ void parse_if_stmt(Parser *parser) {
 
     // 4. optional final "Else" { ... }
     if (match(parser, TOKEN_ELSE)) {
+        if (sem != NULL) semantic_enter_scope(sem);
         parse_block(parser);
+        if (sem != NULL) semantic_leave_scope(sem);
+
         if (parser->panic_mode) {
             recover(parser);
             return;
