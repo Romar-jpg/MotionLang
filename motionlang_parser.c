@@ -146,8 +146,25 @@ static TokenType map_classification_to_type(const char *name) {
 }
 
 // ============================================================================
-// 1. SYMBOL TABLE READER
+// 1. SYMBOL TABLE READER & PARSE TREE HELPERS
 // ============================================================================
+void parse_tree_node(Parser *parser, const char *label) {
+    if (!parser || !parser->tree_out || !label) return;
+    for (int i = 0; i < parser->tree_depth; i++) {
+        fprintf(parser->tree_out, "  ");
+    }
+    fprintf(parser->tree_out, "%s\n", label);
+}
+
+void parse_tree_token(Parser *parser, Token tok) {
+    if (!parser || !parser->tree_out || tok.type == TOKEN_EOF) return;
+    for (int i = 0; i < parser->tree_depth; i++) {
+        fprintf(parser->tree_out, "  ");
+    }
+    fprintf(parser->tree_out, "|-- '%s' (Line %d, Col %d)\n",
+            tok.lexeme ? tok.lexeme : "", tok.line, tok.column);
+}
+
 int load_tokens_from_symbol_table(const char *filename, Parser *parser) {
     FILE *file = fopen(filename, "r");
     if (!file) {
@@ -161,6 +178,9 @@ int load_tokens_from_symbol_table(const char *filename, Parser *parser) {
     parser->current = 0;
     parser->error_count = 0;
     parser->panic_mode = 0;
+    parser->semantic = NULL;
+    parser->tree_out = NULL;
+    parser->tree_depth = 0;
 
     char line_buf[1024];
     while (fgets(line_buf, sizeof(line_buf), file)) {
@@ -210,6 +230,7 @@ int load_tokens_from_symbol_table(const char *filename, Parser *parser) {
     }
 
     fclose(file);
+
     // 1. Guard against empty files or passing a raw .mtnl file instead of Symbol Table.txt
     if (parser->count == 0) {
         fprintf(stderr, "Parser Error: No valid tokens loaded from '%s' (pass the Symbol Table file).\n", filename);
@@ -228,7 +249,7 @@ int load_tokens_from_symbol_table(const char *filename, Parser *parser) {
         parser->tokens[parser->count] = createToken(TOKEN_EOF, "EOF", last.line, last.column);
         parser->count++;
     }
-    // ===========================
+
     return 1;
 }
 
@@ -261,9 +282,12 @@ Token peek_next(Parser *parser) {
 
 Token advance(Parser *parser) {
     if (parser->current < parser->count - 1) {
+        Token consumed = parser->tokens[parser->current];
         parser->current++;
+        parse_tree_token(parser, consumed);
+        return consumed;
     }
-    return parser->tokens[parser->current - 1];
+    return parser->tokens[parser->count - 1];
 }
 
 int check(Parser *parser, TokenType type) {
@@ -348,17 +372,25 @@ void recover(Parser *parser) {
 }
 
 // ============================================================================
-// 4. CORE GRAMMAR DISPATCHER (Recursive Descent)
+// 4. CORE GRAMMAR DISPATCHER & SEMANTIC SCOPE INTEGRATION
 // ============================================================================
 void parse_program(Parser *parser) {
+    parse_tree_node(parser, "<program>");
+    parser->tree_depth++;
+
     parse_statement_list(parser);
 
     if (!check(parser, TOKEN_EOF)) {
         syntax_error(parser, "Unexpected tokens after end of program.");
     }
+
+    parser->tree_depth--;
 }
 
 void parse_statement_list(Parser *parser) {
+    parse_tree_node(parser, "<statement_list>");
+    parser->tree_depth++;
+
     while (!check(parser, TOKEN_EOF) && !check(parser, TOKEN_RBRACE)) {
         parse_statement(parser);
 
@@ -366,49 +398,80 @@ void parse_statement_list(Parser *parser) {
             recover(parser);
         }
     }
+
+    parser->tree_depth--;
 }
 
 void parse_statement(Parser *parser) {
     Token current = peek(parser);
+    parse_tree_node(parser, "<statement>");
+    parser->tree_depth++;
 
     switch (current.type) {
         case TOKEN_COMMENT:
+            parse_tree_node(parser, "<comment>");
+            parser->tree_depth++;
             advance(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_HOLD:
         case TOKEN_FIXED:
+            parse_tree_node(parser, "<declaration_stmt>");
+            parser->tree_depth++;
             parse_declaration_stmt(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_IDENTIFIER:
+            parse_tree_node(parser, "<assignment_stmt>");
+            parser->tree_depth++;
             parse_assign_stmt(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_GRAB:
+            parse_tree_node(parser, "<input_stmt>");
+            parser->tree_depth++;
             parse_input_stmt(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_EMIT:
+            parse_tree_node(parser, "<output_stmt>");
+            parser->tree_depth++;
             parse_output_stmt(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_IF:
+            parse_tree_node(parser, "<conditional_stmt>");
+            parser->tree_depth++;
             parse_if_stmt(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_SPIN:
+            parse_tree_node(parser, "<loop_stmt>");
+            parser->tree_depth++;
             parse_loop_stmt(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_HALT:
         case TOKEN_SKIP:
         case TOKEN_RETURN:
+            parse_tree_node(parser, "<flow_stmt>");
+            parser->tree_depth++;
             parse_flow_stmt(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_ROUTINE:
+            parse_tree_node(parser, "<routine_decl>");
+            parser->tree_depth++;
             parse_routine_decl(parser);
+            parser->tree_depth--;
             break;
 
         case TOKEN_UNKNOWN:
@@ -420,14 +483,31 @@ void parse_statement(Parser *parser) {
             syntax_error(parser, "Expected a valid statement.");
             break;
     }
+
+    parser->tree_depth--;
 }
 
 void parse_block(Parser *parser) {
+    parse_tree_node(parser, "<block>");
+    parser->tree_depth++;
+
     if (!consume(parser, TOKEN_LBRACE, "Expected '{' to start block.")) {
+        parser->tree_depth--;
         return;
+    }
+
+    // Enter nested semantic scope for block body
+    if (parser->semantic) {
+        semantic_enter_scope(parser->semantic);
     }
 
     parse_statement_list(parser);
 
+    // Leave nested semantic scope (checks unused block-local variables)
+    if (parser->semantic) {
+        semantic_leave_scope(parser->semantic);
+    }
+
     consume(parser, TOKEN_RBRACE, "Expected '}' to close block.");
+    parser->tree_depth--;
 }
