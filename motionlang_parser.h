@@ -1,8 +1,10 @@
 #ifndef MOTIONLANG_PARSER_H
 #define MOTIONLANG_PARSER_H
 
+
 #include <stdio.h>
 #include "motionlang_tokens.h"
+#include "motionlang_semantic.h"
 
 // Shared Parser State passed across all parser modules
 typedef struct {
@@ -11,6 +13,7 @@ typedef struct {
     int current;         // Current index in the token stream
     int error_count;     // Total syntax errors encountered
     int panic_mode;      // Flag to suppress cascading errors during recovery
+    SemanticTable *sem_table;
 } Parser;
 
 // ============================================================================
@@ -54,14 +57,14 @@ void noise_misplaced(Parser *parser);
 // ============================================================================
 // 3. EXPRESSION MODULES 
 // ============================================================================
-void parse_expr(Parser *parser);
-void parse_or_expr(Parser *parser);
-void parse_and_expr(Parser *parser);
-void parse_rel_expr(Parser *parser);
-void parse_add_expr(Parser *parser);
-void parse_mul_expr(Parser *parser);
-void parse_unary(Parser *parser);
-void parse_exponent_expr(Parser *parser);
-void parse_primary(Parser *parser);
+SemanticType parse_expr(Parser *parser);
+SemanticType parse_or_expr(Parser *parser);
+SemanticType parse_and_expr(Parser *parser);
+SemanticType parse_rel_expr(Parser *parser);
+SemanticType parse_add_expr(Parser *parser);
+SemanticType parse_mul_expr(Parser *parser);
+SemanticType parse_unary(Parser *parser);
+SemanticType parse_exponent_expr(Parser *parser);
+SemanticType parse_primary(Parser *parser);
 
 #endif
