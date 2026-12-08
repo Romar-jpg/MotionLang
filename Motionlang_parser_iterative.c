@@ -1,26 +1,17 @@
 #include "motionlang_parser.h"
-/*
- * ITERATIVE STATEMENTS  (Spin)
- *
- * Two forms, told apart by one token of lookahead:
- *
- * while-style:  <loop_stmt> -> "Spin" <expr> [ "do" ] <block>
- *
- * for-style:    <loop_stmt> -> "Spin" <assignment_stmt> <expr> ";"
- *                              <IDENTIFIER> "=" <expr> [ "do" ] <block>
- *     e.g.  Spin i = 0; i < 5; i = i + 1 do { ... }
- *     (the init assignment already ends with its own ';')
- *
- * If "Spin" is followed by  IDENTIFIER "="  it is the for-style, because an
- * expression can never begin that way (assignment is not an expression).
- *
- * Error convention (same as parse_assign_stmt):
- *   - parse_expr() / consume() only FLAG the error (panic_mode = 1).
- *   - Whoever sees panic_mode still set calls recover() ONCE and returns.
- *   - parse_assign_stmt and parse_block recover by themselves, so after
- *     them we must NOT call recover() again (it would skip good tokens).
- *   - A broken header skips its whole block (no fake errors from the body).
- */
+
+#ifndef EVAL_EXPR_TYPE
+#define EVAL_EXPR_TYPE(p, call) ((void)(call), SEM_TYPE_ERROR)
+#endif
+
+static Token last_consumed_token(const Parser *parser) {
+    if (parser != NULL && parser->tokens != NULL && parser->current > 0 &&
+        parser->current <= parser->count) {
+        return parser->tokens[parser->current - 1];
+    }
+    Token fallback = {TOKEN_UNKNOWN, NULL, 0, 0};
+    return fallback;
+}
 
 // Error resync for a broken HEADER (condition / init / step / wrong noise word).
 // Skips ahead to the block that belongs to the statement and skips the whole
@@ -54,6 +45,9 @@ static void skip_control_block(Parser *parser, int stop_at_semicolon) {
 }
 
 void parse_loop_stmt(Parser *parser) {
+    SemanticTable *sem = parser->semantic;
+    int entered_loop_scope = 0;
+
     // 1. "spin"
     if (!consume(parser, TOKEN_SPIN, "Expected 'spin'.")) {
         recover(parser);
@@ -65,37 +59,82 @@ void parse_loop_stmt(Parser *parser) {
     if (check(parser, TOKEN_IDENTIFIER) &&
         peek_next(parser).type == TOKEN_ASSIGN) {
 
-        // === RESTORED: for-style header ===
+        // === for-style header ===
+        if (sem != NULL) {
+            semantic_enter_scope(sem);
+            entered_loop_scope = 1;
+        }
+
         int errors_before = parser->error_count;
         parse_assign_stmt(parser);
         if (parser->panic_mode || parser->error_count > errors_before) {
             skip_control_block(parser, 0);
+            if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
             return;
         }
 
         // condition
-        parse_expr(parser);
-        if (parser->panic_mode) { skip_control_block(parser, 0); return; }
+        SemanticType cond_type = EVAL_EXPR_TYPE(parser, parse_expr(parser));
+        if (parser->panic_mode) {
+            skip_control_block(parser, 0);
+            if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
+            return;
+        }
+        if (sem != NULL) {
+            Token cond_tok = last_consumed_token(parser);
+            semantic_require_condition(sem, cond_type, cond_tok.line, cond_tok.column);
+        }
 
         if (!consume(parser, TOKEN_SEMICOLON, "Expected ';' after loop condition.")) {
             skip_control_block(parser, 0);
+            if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
             return;
         }
 
         // step: IDENTIFIER = <expr> (no ';')
-        if (!consume(parser, TOKEN_IDENTIFIER, "Expected an assignment as the loop step.") ||
-            !consume(parser, TOKEN_ASSIGN,     "Expected '=' in the loop step.")) {
+        if (!consume(parser, TOKEN_IDENTIFIER, "Expected an assignment as the loop step.")) {
             skip_control_block(parser, 0);
+            if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
             return;
         }
-        parse_expr(parser);
-        if (parser->panic_mode) { skip_control_block(parser, 0); return; }
+        Token step_ident = last_consumed_token(parser);
+
+        if (!consume(parser, TOKEN_ASSIGN, "Expected '=' in the loop step.")) {
+            skip_control_block(parser, 0);
+            if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
+            return;
+        }
+
+        SemanticType step_type = EVAL_EXPR_TYPE(parser, parse_expr(parser));
+        if (parser->panic_mode) {
+            skip_control_block(parser, 0);
+            if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
+            return;
+        }
+
+        if (sem != NULL && step_ident.lexeme != NULL) {
+            if (semantic_lookup(sem, step_ident.lexeme) == NULL) {
+                semantic_error(sem, step_ident.line, step_ident.column,
+                               "Undeclared variable '%s' in loop step.",
+                               step_ident.lexeme);
+            } else {
+                semantic_assign(sem, step_ident.lexeme, step_type, 0,
+                                step_ident.line, step_ident.column);
+            }
+        }
         // ==================================
 
     } else {
-        // === RESTORED: while-style header ===
-        parse_expr(parser);                   // parses 'counter < 10'
-        if (parser->panic_mode) { skip_control_block(parser, 1); return; }
+        // === while-style header ===
+        SemanticType cond_type = EVAL_EXPR_TYPE(parser, parse_expr(parser)); // parses 'counter < 10'
+        if (parser->panic_mode) {
+            skip_control_block(parser, 1);
+            return;
+        }
+        if (sem != NULL) {
+            Token cond_tok = last_consumed_token(parser);
+            semantic_require_condition(sem, cond_type, cond_tok.line, cond_tok.column);
+        }
         // ====================================
     }
 
@@ -104,19 +143,30 @@ void parse_loop_stmt(Parser *parser) {
     if (has_paren) {
         if (!consume(parser, TOKEN_RPAREN, "Expected ')' after loop header.")) {
             skip_control_block(parser, 1);
+            if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
             return;
         }
         accept_noise(parser, "times");        // also allow 'times' after ')' if written that way
     }
-    // =============================================================================
 
     if (check(parser, TOKEN_NOISE)) {         // wrong noise word, e.g. "then" or "do"
         noise_misplaced(parser);
         skip_control_block(parser, 0);
+        if (entered_loop_scope && sem != NULL) semantic_leave_scope(sem);
         return;
     }
 
+    if (!entered_loop_scope && sem != NULL) {
+        semantic_enter_scope(sem);
+        entered_loop_scope = 1;
+    }
+
     parse_block(parser);                      // body { ... }
+
+    if (entered_loop_scope && sem != NULL) {
+        semantic_leave_scope(sem);
+    }
+
     if (parser->panic_mode) recover(parser);
 }
 
@@ -133,7 +183,7 @@ void parse_flow_stmt(Parser *parser) {
     }
 
     if (!check(parser, TOKEN_SEMICOLON)) {
-        parse_expr(parser);
+        (void)EVAL_EXPR_TYPE(parser, parse_expr(parser));
     }
 
     if (!parser->panic_mode) {
