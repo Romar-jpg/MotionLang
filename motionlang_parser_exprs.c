@@ -29,7 +29,7 @@ SemanticType parse_or_expr(Parser *parser) {
     while (check(parser, TOKEN_OR)) {
         Token op = advance(parser);
         SemanticType right = parse_and_expr(parser);
-        left = semantic_binary_type(parser->sem_table, op.type, left, right, op.line, op.column);
+        left = semantic_binary_type(parser->semantic, op.type, left, right, op.line, op.column);
     }
 
     return left;
@@ -44,7 +44,7 @@ SemanticType parse_and_expr(Parser *parser) {
     while (check(parser, TOKEN_AND)) {
         Token op = advance(parser);
         SemanticType right = parse_rel_expr(parser);
-        left = semantic_binary_type(parser->sem_table, op.type, left, right, op.line, op.column);
+        left = semantic_binary_type(parser->semantic, op.type, left, right, op.line, op.column);
     }
 
     return left;
@@ -65,7 +65,7 @@ SemanticType parse_rel_expr(Parser *parser) {
         check(parser, TOKEN_GREATER_EQUAL)) {
         Token op = advance(parser);
         SemanticType right = parse_add_expr(parser);
-        left = semantic_binary_type(parser->sem_table, op.type, left, right, op.line, op.column);
+        left = semantic_binary_type(parser->semantic, op.type, left, right, op.line, op.column);
     }
 
     return left;
@@ -80,7 +80,7 @@ SemanticType parse_add_expr(Parser *parser) {
     while (check(parser, TOKEN_PLUS) || check(parser, TOKEN_MINUS)) {
         Token op = advance(parser);
         SemanticType right = parse_mul_expr(parser);
-        left = semantic_binary_type(parser->sem_table, op.type, left, right, op.line, op.column);
+        left = semantic_binary_type(parser->semantic, op.type, left, right, op.line, op.column);
     }
 
     return left;
@@ -98,7 +98,7 @@ SemanticType parse_mul_expr(Parser *parser) {
            check(parser, TOKEN_MODULO)) {
         Token op = advance(parser);
         SemanticType right = parse_unary(parser);
-        left = semantic_binary_type(parser->sem_table, op.type, left, right, op.line, op.column);
+        left = semantic_binary_type(parser->semantic, op.type, left, right, op.line, op.column);
     }
 
     return left;
@@ -111,7 +111,7 @@ SemanticType parse_unary(Parser *parser) {
     if (check(parser, TOKEN_NOT) || check(parser, TOKEN_MINUS)) {
         Token op = advance(parser);
         SemanticType operand = parse_unary(parser);
-        return semantic_unary_type(parser->sem_table, op.type, operand, op.line, op.column);
+        return semantic_unary_type(parser->semantic, op.type, operand, op.line, op.column);
     }
 
     return parse_exponent_expr(parser);
@@ -127,7 +127,7 @@ SemanticType parse_exponent_expr(Parser *parser) {
     if (check(parser, TOKEN_CARET)) {
         Token op = advance(parser);
         SemanticType exp = parse_unary(parser);
-        return semantic_binary_type(parser->sem_table, op.type, base, exp, op.line, op.column);
+        return semantic_binary_type(parser->semantic, op.type, base, exp, op.line, op.column);
     }
 
     return base;
@@ -192,11 +192,11 @@ SemanticType parse_primary(Parser *parser) {
                 } while (match(parser, TOKEN_COMMA));
             }
             consume(parser, TOKEN_RPAREN, "Expected ')' after routine arguments.");
-            return semantic_read(parser->sem_table, id_tok.lexeme, id_tok.line, id_tok.column);
+            return semantic_read(parser->semantic, id_tok.lexeme, id_tok.line, id_tok.column);
         }
 
-        SemanticType id_type = semantic_read(parser->sem_table, id_tok.lexeme, id_tok.line, id_tok.column);
-        const SemanticSymbol *sym = semantic_lookup(parser->sem_table, id_tok.lexeme);
+        SemanticType id_type = semantic_read(parser->semantic, id_tok.lexeme, id_tok.line, id_tok.column);
+        const SemanticSymbol *sym = semantic_lookup(parser->semantic, id_tok.lexeme);
 
         // Array element lookup: identifier[index]
         if (check(parser, TOKEN_LBRACKET)) {
@@ -205,13 +205,13 @@ SemanticType parse_primary(Parser *parser) {
             consume(parser, TOKEN_RBRACKET, "Expected ']' after array index expression.");
 
             if (id_type != SEM_TYPE_ERROR && sym && !sym->is_array) {
-                semantic_error(parser->sem_table, lbrack.line, lbrack.column,
+                semantic_error(parser->semantic, lbrack.line, lbrack.column,
                                "Cannot index non-array variable '%s'.", id_tok.lexeme);
                 return SEM_TYPE_ERROR;
             }
 
             if (idx_type != SEM_TYPE_ERROR && idx_type != SEM_TYPE_NUM) {
-                semantic_error(parser->sem_table, lbrack.line, lbrack.column,
+                semantic_error(parser->semantic, lbrack.line, lbrack.column,
                                "Array index must be of type 'num', got '%s'.",
                                semantic_type_name(idx_type));
                 return SEM_TYPE_ERROR;
@@ -223,12 +223,12 @@ SemanticType parse_primary(Parser *parser) {
         // Plain variable read
         if (id_type != SEM_TYPE_ERROR && sym) {
             if (sym->is_array) {
-                semantic_error(parser->sem_table, id_tok.line, id_tok.column,
+                semantic_error(parser->semantic, id_tok.line, id_tok.column,
                                "Array '%s' must be indexed with '[index]'.", id_tok.lexeme);
                 return SEM_TYPE_ERROR;
             }
             if (!sym->initialized) {
-                semantic_error(parser->sem_table, id_tok.line, id_tok.column,
+                semantic_error(parser->semantic, id_tok.line, id_tok.column,
                                "Variable '%s' is used before being initialized.", id_tok.lexeme);
                 return SEM_TYPE_ERROR;
             }

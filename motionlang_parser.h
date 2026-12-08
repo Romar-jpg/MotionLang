@@ -6,14 +6,16 @@
 #include "motionlang_tokens.h"
 #include "motionlang_semantic.h"
 
-// Shared Parser State passed across all parser modules
+// Shared Parser State passed across all parser and semantic modules
 typedef struct {
-    Token *tokens;       // Dynamic array of tokens loaded from Symbol Table.txt
-    int count;           // Total number of tokens loaded
-    int current;         // Current index in the token stream
-    int error_count;     // Total syntax errors encountered
-    int panic_mode;      // Flag to suppress cascading errors during recovery
-    SemanticTable *sem_table;
+    Token *tokens;           // Dynamic array of tokens loaded from Symbol Table.txt
+    int count;               // Total number of tokens loaded
+    int current;             // Current index in the token stream
+    int error_count;         // Total syntax errors encountered
+    int panic_mode;          // Flag to suppress cascading errors during recovery
+    SemanticTable *semantic; // Pointer to active Semantic Symbol Table (Phase 3)
+    FILE *tree_out;          // Output stream for parse_tree.txt (NULL if disabled)
+    int tree_depth;          // Current indentation depth for parse_tree.txt
 } Parser;
 
 // ============================================================================
@@ -21,6 +23,10 @@ typedef struct {
 // ============================================================================
 int load_tokens_from_symbol_table(const char *filename, Parser *parser);
 void free_parser(Parser *parser);
+
+// Parse Tree Output Helpers
+void parse_tree_node(Parser *parser, const char *label);
+void parse_tree_token(Parser *parser, Token tok);
 
 // Stream navigation & token matching utilities
 Token peek(Parser *parser);
@@ -41,7 +47,7 @@ void parse_statement(Parser *parser);
 void parse_block(Parser *parser);
 
 // ============================================================================
-// 2. STATEMENT MODULES 
+// 2. STATEMENT MODULES
 // ============================================================================
 void parse_declaration_stmt(Parser *parser);
 void parse_assign_stmt(Parser *parser);
@@ -55,7 +61,7 @@ void accept_noise(Parser *parser, const char *word);
 void noise_misplaced(Parser *parser);
 
 // ============================================================================
-// 3. EXPRESSION MODULES 
+// 3. EXPRESSION MODULES
 // ============================================================================
 SemanticType parse_expr(Parser *parser);
 SemanticType parse_or_expr(Parser *parser);
