@@ -19,6 +19,11 @@ void parse_input_stmt(Parser *parser) {
         return;
     }
 
+    // Capture the just-consumed identifier token using its Token fields: lexeme, line, column
+    Token target_tok = (parser->current > 0 && parser->tokens)
+                           ? parser->tokens[parser->current - 1]
+                           : createToken(TOKEN_IDENTIFIER, "", 0, 0);
+
     // Expect and consume the '=' assignment operator (TOKEN_ASSIGN)
     if (!consume(parser, TOKEN_ASSIGN, "Expected '=' after identifier in input statement.")) {
         recover(parser);
@@ -66,6 +71,20 @@ void parse_input_stmt(Parser *parser) {
         recover(parser);
         return;
     }
+
+    // ===============================================================================================
+    // Phase 3 semantic check for grab
+    // Resolve the declared variable, validate the input type rule, and mark it initialized
+    // without calling parser recover() on semantic failures.
+    // ===============================================================================================
+    
+    if (parser->semantic && target_tok.lexeme) {
+        const SemanticSymbol *sym = semantic_lookup(parser->semantic, target_tok.lexeme);
+        SemanticType input_type = sym ? sym->type : SEM_TYPE_TEXT;
+
+        semantic_assign(parser->semantic, target_tok.lexeme, input_type, 0,
+                        target_tok.line, target_tok.column);
+    }
 }
 
 
@@ -83,6 +102,7 @@ void parse_output_stmt(Parser *parser) {
     }
 
     // Parse the expression to be emitted (<expr>)
+    // Expression/primary parsing calls semantic_read() on referenced identifiers
     parse_expr(parser);
 
     // If an error happened inside the expression, recover before checking ';'
