@@ -42,7 +42,7 @@ void accept_noise(Parser *parser, const char *word) {
  */
 void noise_misplaced(Parser *parser) {
     syntax_error(parser,
-        "Noise word is only allowed after an if/else-if condition (then) "
-        "or a loop header (do).");
+        "Noise word is only allowed after an if/else-if condition "
+        "or a loop header.");
     advance(parser);
 }

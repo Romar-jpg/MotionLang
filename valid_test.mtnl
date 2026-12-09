@@ -15,25 +15,44 @@ grab age = prompt("Enter student age: ");
 hold dec gpa = 1.25;
 fixed text degree_program = "BSCS";
 hold text homeCity = "Manila City";
-hold text college_Year = "Sophomore"; # declaration w/ assignment ex.
+
+# declaration w/ assignment ex.
+hold text college_Year = "Sophomore";
+
 hold char abcde = 'a';
+hold flag passed = true;
+hold num first_val =1, second_val = 2; 
+hold num userScore = 10; 
 
 # 2. Delimiters, Brackets, and Stash Arrays
-hold stash num scores[3]; # declaration of data type/variable list ex.
-hold flag ppl_score = 1;
+
+# declaration of data type/variable list ex.
+hold stash num scores[3]; 
 
 # 3. Arithmetic Operations: +, -, *, /, %, div, ^
 hold num sum = 10 + 5;
 hold num diff = 20 - 4;
-hold num score = 6 * 7;
-hold dec quotient = 15.0 / 2.0;
-hold num remainder = 17 % 5;
-hold num int_quotient = 17 div 5;
+hold num product = 6 * 7;
+hold dec half = 10.0 / 2.0; #note: if magdidivide, dapat dec
+hold dec apples_per_piece = 10 / 3.5;
+hold num leftover = 10 % 3;
+hold num wholeshare = 17 div 5;
 hold num power_value = 2 ^ 3;
+hold num negative_val = -5;
 
-emit score; # Output Rule 2: Variable Only example
-emit "Your score is:   ";
+hold num grouped = (3 + 2) * 2;
+hold num chained = 10 - 6 + 5;
+emit sum + diff + product;
+emit leftover + wholeshare + power_value;
+emit negative_val + grouped + chained;
+
+hold num score = 98;
+
+# Output Rule 2: Variable Only example
 emit score;
+
+#Output Rule 3: String + Variable
+emit "Your score is:   " + score; 
 
 # 4. Relational & Boolean Word Operators: ==, !=, <, >, <=, >=, AND, OR, NOT
 # Rule 3: Nested if
@@ -65,7 +84,7 @@ else {
 
 # 5. Loop Keywords: spin, halt, skip (formal)
 hold num counter = 0;
-spin (counter < 10 times) {
+spin (counter < 10 times) { #Iterative 1
     counter = counter + 1;
 
     if (counter == 2) {
@@ -76,6 +95,16 @@ spin (counter < 10 times) {
         halt;
     }
 }
+
+#nested_iterative
+spin (5 times) {
+    spin (3 times) {
+        emit "Hello";
+    }
+}
+
+hold num base_val = 0;
+hold num adjusted_val;
 
 # 6. Function Keywords: routine, return
 routine compute_bonus(num base_val, dec multiplier) {

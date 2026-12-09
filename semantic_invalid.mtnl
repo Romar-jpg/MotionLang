@@ -1,18 +1,89 @@
-[# Syntactically valid input with semantic errors for Phase 3 testing. #]
+#MotionLang Semantic Invalid Test
+#SETUP: valid declarations used by the tests below
+hold num score = 10;
+hold dec average = 2.5;
+hold text label = "ok";
+hold char grade = 'A'; #variable not used
+hold flag passed = true;
+fixed num limit = 100;
+hold stash num items[3];
+hold num userScore = 1; #variable not used
 
-hold num count;
-hold num wrong_type = "not a number";
-hold num repeated;
-hold num repeated;
+#2. INPUT STATEMENT
+grab ghost_in = prompt("Enter a value: "); #Variable Not Declared/Data type mismatch
+grab limit = prompt("Enter a limit: "); #replacing value for a FIXED variable
 
-unknown_target = 10;
-emit unknown_output;
-grab unknown_input = prompt("Enter a value: ");
+#3. OUTPUT STATEMENT
+emit ghost_out; #Variable Not Declared
 
-if (count) {
-    emit "A num variable is not a flag condition.";
+#4. ASSIGNMENT STATEMENT
+ghost_assign = 5; #variable not declared (no num)
+
+# data type mismatch
+score = "ten"; 
+label = 99;
+score = average;
+passed = 1;
+
+#5. CONDITION STATEMENT
+if (ghost_cond > 1) { #Variable Not declared
+    emit "undeclared in if";
+} else if (score) {
+    emit "num is not a flag in else if";
+}
+if (score) {
+    emit "num is not a flag condition.";
+}
+if (label == score) { #Data Type Mismatch
+    emit "text compared with num";
 }
 
-spin (count) {
-    emit "A num variable is not a flag loop condition.";
+#6. ITERATIVE STATEMENT
+spin (ghost_loop < 5) { #Variable not declared
+    emit "undeclared in loop";
+    halt;
 }
+spin (limit) { #Data Type mismtatch
+    emit "num is not a flag loop condition.";
+    halt;
+}
+spin (label < 3 times) { #Data Type mismatch
+    emit "text compared with num in loop";
+    halt;
+}
+
+#7. DECLARATION STATEMENT
+hold num dup_var; #variable not used + duplicate
+hold num dup_var;
+
+# data type mismatch
+hold num bad_num = "hello"; 
+hold text bad_text = 42;
+hold flag bad_flag = 1; #num value instead of T/F
+hold char bad_char = "x"; #string quote for char
+hold text bad_text_two = 'x'; #text but char only
+hold num from_ghost = ghost_decl + 1;# Variable not declared
+
+#8. ADDITIONAL: language rules for types and operators
+emit userscore; #variable not declared (Case sensitive)
+
+hold num half = 10 / 2; #data type mismatch
+hold num bad_mod = 10 % 2.5; #data type mismatch
+hold num bad_div = 7.5 div 2; #data type mismatch
+hold num bad_pow = "a" ^ 2; #data type mismatch
+hold flag bad_and = score AND limit; #data type mismatch
+hold flag bad_not = NOT score; #data type mismatch
+hold num bad_neg = -label; #data type mismatch
+limit = 200; #fixed variable
+
+hold num fresh; #variable not declared
+emit fresh;
+emit items; #variable not declared
+emit score[0]; #Semantic Error
+emit items["a"]; #semantic error
+
+if (score > 0) { 
+    hold num inner_var = 1;
+    emit inner_var;
+}
+emit inner_var; #variable outside of routine (or simply function)

@@ -35,4 +35,4 @@ $(SEMANTIC_TARGET): $(SEMANTIC_SRCS) motionlang_parser.h motionlang_semantic.h
 
 # Clean generated binaries and output
 clean:
-	del /f /q $(LEXER_TARGET).exe $(PARSER_TARGET).exe $(SEMANTIC_TARGET).exe "Symbol Table.txt"
+	-del /f /q $(LEXER_TARGET).exe $(PARSER_TARGET).exe $(SEMANTIC_TARGET).exe "Symbol Table.txt" "parse_tree.txt" "Semantic_Symbol_Table.txt" 2>nul

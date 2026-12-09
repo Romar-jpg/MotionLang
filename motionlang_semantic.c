@@ -475,6 +475,11 @@ SemanticType semantic_binary_type(SemanticTable *table, TokenType op,
         return SEM_TYPE_FLAG;
     }
 
+    if (op == TOKEN_PLUS &&
+        (left == SEM_TYPE_TEXT || right == SEM_TYPE_TEXT)) {
+        return SEM_TYPE_TEXT;
+    }
+
     if (op == TOKEN_PLUS || op == TOKEN_MINUS || op == TOKEN_STAR ||
         op == TOKEN_SLASH || op == TOKEN_DIV_OP || op == TOKEN_MODULO ||
         op == TOKEN_CARET) {
@@ -561,10 +566,14 @@ int semantic_export(const SemanticTable *table, const char *filename) {
         return 0;
     }
 
-    fprintf(file, "NAME | TYPE | STORAGE | SCOPE | LINE | COLUMN | ARRAY | INITIALIZED | USED\n");
+    fprintf(file,
+            "%-20s | %-8s | %-8s | %-5s | %-5s | %-6s | %-5s | %-11s | %-4s\n",
+            "NAME", "TYPE", "STORAGE", "SCOPE", "LINE", "COLUMN",
+            "ARRAY", "INITIALIZED", "USED");
     for (size_t i = 0; i < table->symbol_count; i++) {
         const SemanticSymbol *symbol = &table->symbols[i];
-        fprintf(file, "%s | %s | %s | %d | %d | %d | %s | %s | %s\n",
+        fprintf(file,
+                "%-20s | %-8s | %-8s | %-5d | %-5d | %-6d | %-5s | %-11s | %-4s\n",
                 symbol->name, semantic_type_name(symbol->type),
                 semantic_storage_name(symbol->storage), symbol->scope_id,
                 symbol->line, symbol->column,

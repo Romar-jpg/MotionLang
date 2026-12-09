@@ -2,534 +2,606 @@
   <statement_list>
     <statement>
       <comment>
-        |-- '[# Program: MotionLang Lexical Analyzer Test Suite\n' (Line 1, Col 1)
+        |-- '#MotionLang Semantic Invalid Test' (Line 1, Col 1)
     <statement>
       <comment>
-        |-- '# Basic variable declarations (initialization)' (Line 5, Col 1)
+        |-- '#SETUP: valid declarations used by the tests below' (Line 2, Col 1)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 3, Col 1)
+        |-- 'num' (Line 3, Col 6)
+        |-- 'score' (Line 3, Col 10)
+        |-- '=' (Line 3, Col 16)
+        |-- '10' (Line 3, Col 18)
+        |-- ';' (Line 3, Col 20)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 4, Col 1)
+        |-- 'dec' (Line 4, Col 6)
+        |-- 'average' (Line 4, Col 10)
+        |-- '=' (Line 4, Col 18)
+        |-- '2.5' (Line 4, Col 20)
+        |-- ';' (Line 4, Col 23)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 5, Col 1)
+        |-- 'text' (Line 5, Col 6)
+        |-- 'label' (Line 5, Col 11)
+        |-- '=' (Line 5, Col 17)
+        |-- '"' (Line 5, Col 19)
+        |-- 'ok' (Line 5, Col 20)
+        |-- '"' (Line 5, Col 22)
+        |-- ';' (Line 5, Col 23)
     <statement>
       <declaration_stmt>
         |-- 'hold' (Line 6, Col 1)
-        |-- 'text' (Line 6, Col 6)
-        |-- 'name' (Line 6, Col 11)
-        |-- ';' (Line 6, Col 15)
-    <statement>
-      <input_stmt>
-        |-- 'grab' (Line 7, Col 1)
-        |-- 'name' (Line 7, Col 6)
-        |-- '=' (Line 7, Col 11)
-        |-- 'prompt' (Line 7, Col 13)
-        |-- '(' (Line 7, Col 19)
-        |-- '"' (Line 7, Col 20)
-        |-- 'Enter student name:' (Line 7, Col 21)
-        |-- '"' (Line 7, Col 41)
-        |-- ')' (Line 7, Col 42)
-        |-- ';' (Line 7, Col 43)
+        |-- 'char' (Line 6, Col 6)
+        |-- 'grade' (Line 6, Col 11)
+        |-- '=' (Line 6, Col 17)
+        |-- ''' (Line 6, Col 19)
+        |-- 'A' (Line 6, Col 20)
+        |-- ''' (Line 6, Col 21)
+        |-- ';' (Line 6, Col 22)
     <statement>
       <comment>
-        |-- '# Declaration statement variable only example' (Line 9, Col 1)
+        |-- '#variable not used' (Line 6, Col 24)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 7, Col 1)
+        |-- 'flag' (Line 7, Col 6)
+        |-- 'passed' (Line 7, Col 11)
+        |-- '=' (Line 7, Col 18)
+        |-- 'true' (Line 7, Col 20)
+        |-- ';' (Line 7, Col 24)
+    <statement>
+      <declaration_stmt>
+        |-- 'fixed' (Line 8, Col 1)
+        |-- 'num' (Line 8, Col 7)
+        |-- 'limit' (Line 8, Col 11)
+        |-- '=' (Line 8, Col 17)
+        |-- '100' (Line 8, Col 19)
+        |-- ';' (Line 8, Col 22)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 9, Col 1)
+        |-- 'stash' (Line 9, Col 6)
+        |-- 'num' (Line 9, Col 12)
+        |-- 'items' (Line 9, Col 16)
+        |-- '[' (Line 9, Col 21)
+        |-- '3' (Line 9, Col 22)
+        |-- ']' (Line 9, Col 23)
+        |-- ';' (Line 9, Col 24)
     <statement>
       <declaration_stmt>
         |-- 'hold' (Line 10, Col 1)
         |-- 'num' (Line 10, Col 6)
-        |-- 'age' (Line 10, Col 10)
-        |-- ';' (Line 10, Col 13)
+        |-- 'userScore' (Line 10, Col 10)
+        |-- '=' (Line 10, Col 20)
+        |-- '1' (Line 10, Col 22)
+        |-- ';' (Line 10, Col 23)
     <statement>
       <comment>
-        |-- '# Input Statement example:' (Line 12, Col 1)
+        |-- '#variable not used' (Line 10, Col 25)
+    <statement>
+      <comment>
+        |-- '#2. INPUT STATEMENT' (Line 12, Col 1)
     <statement>
       <input_stmt>
         |-- 'grab' (Line 13, Col 1)
-        |-- 'age' (Line 13, Col 6)
-        |-- '=' (Line 13, Col 10)
-        |-- 'prompt' (Line 13, Col 12)
-        |-- '(' (Line 13, Col 18)
-        |-- '"' (Line 13, Col 19)
-        |-- 'Enter student age:' (Line 13, Col 20)
-        |-- '"' (Line 13, Col 39)
-        |-- ')' (Line 13, Col 40)
-        |-- ';' (Line 13, Col 41)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 15, Col 1)
-        |-- 'dec' (Line 15, Col 6)
-        |-- 'gpa' (Line 15, Col 10)
-        |-- '=' (Line 15, Col 14)
-        |-- '1.25' (Line 15, Col 16)
-        |-- ';' (Line 15, Col 20)
-    <statement>
-      <declaration_stmt>
-        |-- 'fixed' (Line 16, Col 1)
-        |-- 'text' (Line 16, Col 7)
-        |-- 'degree_program' (Line 16, Col 12)
-        |-- '=' (Line 16, Col 27)
-        |-- '"' (Line 16, Col 29)
-        |-- 'BSCS' (Line 16, Col 30)
-        |-- '"' (Line 16, Col 34)
-        |-- ';' (Line 16, Col 35)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 17, Col 1)
-        |-- 'text' (Line 17, Col 6)
-        |-- 'homeCity' (Line 17, Col 11)
-        |-- '=' (Line 17, Col 20)
-        |-- '"' (Line 17, Col 22)
-        |-- 'Manila City' (Line 17, Col 23)
-        |-- '"' (Line 17, Col 34)
-        |-- ';' (Line 17, Col 35)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 18, Col 1)
-        |-- 'text' (Line 18, Col 6)
-        |-- 'college_Year' (Line 18, Col 11)
-        |-- '=' (Line 18, Col 24)
-        |-- '"' (Line 18, Col 26)
-        |-- 'Sophomore' (Line 18, Col 27)
-        |-- '"' (Line 18, Col 36)
-        |-- ';' (Line 18, Col 37)
+        |-- 'ghost_in' (Line 13, Col 6)
+        |-- '=' (Line 13, Col 15)
+        |-- 'prompt' (Line 13, Col 17)
+        |-- '(' (Line 13, Col 23)
+        |-- '"' (Line 13, Col 24)
+        |-- 'Enter a value:' (Line 13, Col 25)
+        |-- '"' (Line 13, Col 40)
+        |-- ')' (Line 13, Col 41)
+        |-- ';' (Line 13, Col 42)
     <statement>
       <comment>
-        |-- '# declaration w/ assignment ex.' (Line 18, Col 39)
+        |-- '#Variable Not Declared/Data type mismatch' (Line 13, Col 44)
     <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 19, Col 1)
-        |-- 'char' (Line 19, Col 6)
-        |-- 'abcde' (Line 19, Col 11)
-        |-- '=' (Line 19, Col 17)
-        |-- ''' (Line 19, Col 19)
-        |-- 'a' (Line 19, Col 20)
-        |-- ''' (Line 19, Col 21)
-        |-- ';' (Line 19, Col 22)
-    <statement>
-      <comment>
-        |-- '# 2. Delimiters, Brackets, and Stash Arrays' (Line 21, Col 1)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 22, Col 1)
-        |-- 'stash' (Line 22, Col 6)
-        |-- 'num' (Line 22, Col 12)
-        |-- 'scores' (Line 22, Col 16)
-        |-- '[' (Line 22, Col 22)
-        |-- '3' (Line 22, Col 23)
-        |-- ']' (Line 22, Col 24)
-        |-- ';' (Line 22, Col 25)
+      <input_stmt>
+        |-- 'grab' (Line 14, Col 1)
+        |-- 'limit' (Line 14, Col 6)
+        |-- '=' (Line 14, Col 12)
+        |-- 'prompt' (Line 14, Col 14)
+        |-- '(' (Line 14, Col 20)
+        |-- '"' (Line 14, Col 21)
+        |-- 'Enter a limit:' (Line 14, Col 22)
+        |-- '"' (Line 14, Col 37)
+        |-- ')' (Line 14, Col 38)
+        |-- ';' (Line 14, Col 39)
     <statement>
       <comment>
-        |-- '# declaration of data type/variable list ex.' (Line 22, Col 27)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 23, Col 1)
-        |-- 'flag' (Line 23, Col 6)
-        |-- 'ppl_score' (Line 23, Col 11)
-        |-- '=' (Line 23, Col 21)
-        |-- '1' (Line 23, Col 23)
-        |-- ';' (Line 23, Col 24)
+        |-- '#replacing value for a FIXED variable' (Line 14, Col 41)
     <statement>
       <comment>
-        |-- '# 3. Arithmetic Operations: +, -, *, /, %, div, ^' (Line 25, Col 1)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 26, Col 1)
-        |-- 'num' (Line 26, Col 6)
-        |-- 'sum' (Line 26, Col 10)
-        |-- '=' (Line 26, Col 14)
-        |-- '10' (Line 26, Col 16)
-        |-- '+' (Line 26, Col 19)
-        |-- '5' (Line 26, Col 21)
-        |-- ';' (Line 26, Col 22)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 27, Col 1)
-        |-- 'num' (Line 27, Col 6)
-        |-- 'diff' (Line 27, Col 10)
-        |-- '=' (Line 27, Col 15)
-        |-- '20' (Line 27, Col 17)
-        |-- '-' (Line 27, Col 20)
-        |-- '4' (Line 27, Col 22)
-        |-- ';' (Line 27, Col 23)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 28, Col 1)
-        |-- 'num' (Line 28, Col 6)
-        |-- 'score' (Line 28, Col 10)
-        |-- '=' (Line 28, Col 16)
-        |-- '6' (Line 28, Col 18)
-        |-- '*' (Line 28, Col 20)
-        |-- '7' (Line 28, Col 22)
-        |-- ';' (Line 28, Col 23)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 29, Col 1)
-        |-- 'dec' (Line 29, Col 6)
-        |-- 'quotient' (Line 29, Col 10)
-        |-- '=' (Line 29, Col 19)
-        |-- '15.0' (Line 29, Col 21)
-        |-- '/' (Line 29, Col 26)
-        |-- '2.0' (Line 29, Col 28)
-        |-- ';' (Line 29, Col 31)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 30, Col 1)
-        |-- 'num' (Line 30, Col 6)
-        |-- 'remainder' (Line 30, Col 10)
-        |-- '=' (Line 30, Col 20)
-        |-- '17' (Line 30, Col 22)
-        |-- '%' (Line 30, Col 25)
-        |-- '5' (Line 30, Col 27)
-        |-- ';' (Line 30, Col 28)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 31, Col 1)
-        |-- 'num' (Line 31, Col 6)
-        |-- 'int_quotient' (Line 31, Col 10)
-        |-- '=' (Line 31, Col 23)
-        |-- '17' (Line 31, Col 25)
-        |-- 'div' (Line 31, Col 28)
-        |-- '5' (Line 31, Col 32)
-        |-- ';' (Line 31, Col 33)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 32, Col 1)
-        |-- 'num' (Line 32, Col 6)
-        |-- 'power_value' (Line 32, Col 10)
-        |-- '=' (Line 32, Col 22)
-        |-- '2' (Line 32, Col 24)
-        |-- '^' (Line 32, Col 26)
-        |-- '3' (Line 32, Col 28)
-        |-- ';' (Line 32, Col 29)
+        |-- '#3. OUTPUT STATEMENT' (Line 16, Col 1)
     <statement>
       <output_stmt>
-        |-- 'emit' (Line 34, Col 1)
-        |-- 'score' (Line 34, Col 6)
-        |-- ';' (Line 34, Col 11)
+        |-- 'emit' (Line 17, Col 1)
+        |-- 'ghost_out' (Line 17, Col 6)
+        |-- ';' (Line 17, Col 15)
     <statement>
       <comment>
-        |-- '# Output Rule 2: Variable Only example' (Line 34, Col 13)
-    <statement>
-      <output_stmt>
-        |-- 'emit' (Line 35, Col 1)
-        |-- '"' (Line 35, Col 6)
-        |-- 'Your score is:' (Line 35, Col 7)
-        |-- '"' (Line 35, Col 24)
-        |-- '+' (Line 35, Col 26)
-        |-- 'score' (Line 35, Col 28)
-        |-- ';' (Line 35, Col 33)
+        |-- '#Variable Not Declared' (Line 17, Col 17)
     <statement>
       <comment>
-        |-- '# Output statement rule 3: String + variable' (Line 35, Col 35)
+        |-- '#4. ASSIGNMENT STATEMENT' (Line 19, Col 1)
+    <statement>
+      <assignment_stmt>
+        |-- 'ghost_assign' (Line 20, Col 1)
+        |-- '=' (Line 20, Col 14)
+        |-- '5' (Line 20, Col 16)
+        |-- ';' (Line 20, Col 17)
     <statement>
       <comment>
-        |-- '# 4. Relational & Boolean Word Operators: ==, !=, <,' (Line 37, Col 1)
+        |-- '#variable not declared (no num)' (Line 20, Col 19)
     <statement>
       <comment>
-        |-- '# Rule 3: Nested if' (Line 38, Col 1)
+        |-- '# data type mismatch' (Line 22, Col 1)
+    <statement>
+      <assignment_stmt>
+        |-- 'score' (Line 23, Col 1)
+        |-- '=' (Line 23, Col 7)
+        |-- '"' (Line 23, Col 9)
+        |-- 'ten' (Line 23, Col 10)
+        |-- '"' (Line 23, Col 13)
+        |-- ';' (Line 23, Col 14)
+    <statement>
+      <assignment_stmt>
+        |-- 'label' (Line 24, Col 1)
+        |-- '=' (Line 24, Col 7)
+        |-- '99' (Line 24, Col 9)
+        |-- ';' (Line 24, Col 11)
+    <statement>
+      <assignment_stmt>
+        |-- 'score' (Line 25, Col 1)
+        |-- '=' (Line 25, Col 7)
+        |-- 'average' (Line 25, Col 9)
+        |-- ';' (Line 25, Col 16)
+    <statement>
+      <assignment_stmt>
+        |-- 'passed' (Line 26, Col 1)
+        |-- '=' (Line 26, Col 8)
+        |-- '1' (Line 26, Col 10)
+        |-- ';' (Line 26, Col 11)
+    <statement>
+      <comment>
+        |-- '#5. CONDITION STATEMENT' (Line 28, Col 1)
     <statement>
       <conditional_stmt>
-        |-- 'if' (Line 39, Col 1)
-        |-- '(' (Line 39, Col 4)
-        |-- '(' (Line 39, Col 5)
-        |-- 'age' (Line 39, Col 6)
-        |-- '>=' (Line 39, Col 10)
-        |-- '18' (Line 39, Col 13)
-        |-- ')' (Line 39, Col 15)
-        |-- 'AND' (Line 39, Col 17)
-        |-- 'NOT' (Line 39, Col 21)
-        |-- '(' (Line 39, Col 25)
-        |-- 'gpa' (Line 39, Col 26)
-        |-- '>' (Line 39, Col 30)
-        |-- '3.00' (Line 39, Col 32)
-        |-- ')' (Line 39, Col 36)
-        |-- ')' (Line 39, Col 37)
+        |-- 'if' (Line 29, Col 1)
+        |-- '(' (Line 29, Col 4)
+        |-- 'ghost_cond' (Line 29, Col 5)
+        |-- '>' (Line 29, Col 16)
+        |-- '1' (Line 29, Col 18)
+        |-- ')' (Line 29, Col 19)
         <block>
-          |-- '{' (Line 39, Col 39)
+          |-- '{' (Line 29, Col 21)
+          <statement_list>
+            <statement>
+              <comment>
+                |-- '#Variable Not declared' (Line 29, Col 23)
+            <statement>
+              <output_stmt>
+                |-- 'emit' (Line 30, Col 5)
+                |-- '"' (Line 30, Col 10)
+                |-- 'undeclared in if' (Line 30, Col 11)
+                |-- '"' (Line 30, Col 27)
+                |-- ';' (Line 30, Col 28)
+          |-- '}' (Line 31, Col 1)
+        |-- 'else if' (Line 31, Col 3)
+        |-- '(' (Line 31, Col 11)
+        |-- 'score' (Line 31, Col 12)
+        |-- ')' (Line 31, Col 17)
+        <block>
+          |-- '{' (Line 31, Col 19)
           <statement_list>
             <statement>
               <output_stmt>
-                |-- 'emit' (Line 40, Col 5)
-                |-- '"' (Line 40, Col 10)
-                |-- 'Status: Qualified Regular Adult Student' (Line 40, Col 11)
-                |-- '"' (Line 40, Col 50)
-                |-- ';' (Line 40, Col 51)
-          |-- '}' (Line 41, Col 1)
-        |-- 'else if' (Line 42, Col 1)
-        |-- '(' (Line 42, Col 9)
-        |-- '(' (Line 42, Col 10)
-        |-- 'age' (Line 42, Col 11)
-        |-- '<' (Line 42, Col 15)
-        |-- '18' (Line 42, Col 17)
-        |-- ')' (Line 42, Col 19)
-        |-- 'OR' (Line 42, Col 21)
-        |-- '(' (Line 42, Col 24)
-        |-- 'gpa' (Line 42, Col 25)
-        |-- '==' (Line 42, Col 29)
-        |-- '1.00' (Line 42, Col 32)
-        |-- ')' (Line 42, Col 36)
-        |-- ')' (Line 42, Col 37)
+                |-- 'emit' (Line 32, Col 5)
+                |-- '"' (Line 32, Col 10)
+                |-- 'num is not a flag in else if' (Line 32, Col 11)
+                |-- '"' (Line 32, Col 39)
+                |-- ';' (Line 32, Col 40)
+          |-- '}' (Line 33, Col 1)
+    <statement>
+      <conditional_stmt>
+        |-- 'if' (Line 34, Col 1)
+        |-- '(' (Line 34, Col 4)
+        |-- 'score' (Line 34, Col 5)
+        |-- ')' (Line 34, Col 10)
         <block>
-          |-- '{' (Line 42, Col 39)
+          |-- '{' (Line 34, Col 12)
           <statement_list>
+            <statement>
+              <output_stmt>
+                |-- 'emit' (Line 35, Col 5)
+                |-- '"' (Line 35, Col 10)
+                |-- 'num is not a flag condition.' (Line 35, Col 11)
+                |-- '"' (Line 35, Col 39)
+                |-- ';' (Line 35, Col 40)
+          |-- '}' (Line 36, Col 1)
+    <statement>
+      <conditional_stmt>
+        |-- 'if' (Line 37, Col 1)
+        |-- '(' (Line 37, Col 4)
+        |-- 'label' (Line 37, Col 5)
+        |-- '==' (Line 37, Col 11)
+        |-- 'score' (Line 37, Col 14)
+        |-- ')' (Line 37, Col 19)
+        <block>
+          |-- '{' (Line 37, Col 21)
+          <statement_list>
+            <statement>
+              <comment>
+                |-- '#Data Type Mismatch' (Line 37, Col 23)
+            <statement>
+              <output_stmt>
+                |-- 'emit' (Line 38, Col 5)
+                |-- '"' (Line 38, Col 10)
+                |-- 'text compared with num' (Line 38, Col 11)
+                |-- '"' (Line 38, Col 33)
+                |-- ';' (Line 38, Col 34)
+          |-- '}' (Line 39, Col 1)
+    <statement>
+      <comment>
+        |-- '#6. ITERATIVE STATEMENT' (Line 41, Col 1)
+    <statement>
+      <loop_stmt>
+        |-- 'spin' (Line 42, Col 1)
+        |-- '(' (Line 42, Col 6)
+        |-- 'ghost_loop' (Line 42, Col 7)
+        |-- '<' (Line 42, Col 18)
+        |-- '5' (Line 42, Col 20)
+        |-- ')' (Line 42, Col 21)
+        <block>
+          |-- '{' (Line 42, Col 23)
+          <statement_list>
+            <statement>
+              <comment>
+                |-- '#Variable not declared' (Line 42, Col 25)
             <statement>
               <output_stmt>
                 |-- 'emit' (Line 43, Col 5)
                 |-- '"' (Line 43, Col 10)
-                |-- 'Status: Evaluation Needed' (Line 43, Col 11)
-                |-- '"' (Line 43, Col 36)
-                |-- ';' (Line 43, Col 37)
+                |-- 'undeclared in loop' (Line 43, Col 11)
+                |-- '"' (Line 43, Col 29)
+                |-- ';' (Line 43, Col 30)
             <statement>
-              <comment>
-                |-- '# String ONLY output' (Line 43, Col 39)
-          |-- '}' (Line 44, Col 1)
-        |-- 'else' (Line 45, Col 1)
-        <block>
-          |-- '{' (Line 45, Col 6)
-          <statement_list>
-            <statement>
-              <output_stmt>
-                |-- 'emit' (Line 46, Col 5)
-                |-- '"' (Line 46, Col 10)
-                |-- 'Status: Standard Review' (Line 46, Col 11)
-                |-- '"' (Line 46, Col 34)
-                |-- ';' (Line 46, Col 35)
-            <statement>
-              <comment>
-                |-- '# Output statement rule 1: String only example' (Line 46, Col 37)
-          |-- '}' (Line 47, Col 1)
-    <statement>
-      <conditional_stmt>
-        |-- 'if' (Line 49, Col 1)
-        |-- '(' (Line 49, Col 4)
-        |-- 'sum' (Line 49, Col 5)
-        |-- '!=' (Line 49, Col 9)
-        |-- '0' (Line 49, Col 12)
-        |-- ')' (Line 49, Col 13)
-        <block>
-          |-- '{' (Line 49, Col 15)
-          <statement_list>
-            <statement>
-              <output_stmt>
-                |-- 'emit' (Line 50, Col 5)
-                |-- '"' (Line 50, Col 10)
-                |-- 'The sum is not zero!' (Line 50, Col 11)
-                |-- '"' (Line 50, Col 31)
-                |-- ';' (Line 50, Col 32)
-          |-- '}' (Line 51, Col 1)
-    <statement>
-      <conditional_stmt>
-        |-- 'if' (Line 53, Col 1)
-        |-- '(' (Line 53, Col 4)
-        |-- 'diff' (Line 53, Col 5)
-        |-- '<=' (Line 53, Col 10)
-        |-- '0' (Line 53, Col 13)
-        |-- ')' (Line 53, Col 14)
-        <block>
-          |-- '{' (Line 53, Col 16)
-          <statement_list>
-            <statement>
-              <output_stmt>
-                |-- 'emit' (Line 54, Col 5)
-                |-- '"' (Line 54, Col 10)
-                |-- 'Negative diff!' (Line 54, Col 11)
-                |-- '"' (Line 54, Col 25)
-                |-- ';' (Line 54, Col 26)
-            <statement>
-              <comment>
-                |-- '# Condition If (Rule 1)' (Line 54, Col 28)
-          |-- '}' (Line 55, Col 1)
-    <statement>
-      <comment>
-        |-- '# Rule 2: If-else' (Line 57, Col 1)
-    <statement>
-      <conditional_stmt>
-        |-- 'if' (Line 58, Col 1)
-        |-- '(' (Line 58, Col 4)
-        |-- 'score' (Line 58, Col 5)
-        |-- '>=' (Line 58, Col 11)
-        |-- '75' (Line 58, Col 14)
-        |-- ')' (Line 58, Col 16)
-        <block>
-          |-- '{' (Line 58, Col 18)
-          <statement_list>
-            <statement>
-              <output_stmt>
-                |-- 'emit' (Line 59, Col 5)
-                |-- '"' (Line 59, Col 10)
-                |-- 'Passed!' (Line 59, Col 11)
-                |-- '"' (Line 59, Col 18)
-                |-- ';' (Line 59, Col 19)
-          |-- '}' (Line 60, Col 1)
-        |-- 'else' (Line 61, Col 1)
-        <block>
-          |-- '{' (Line 61, Col 6)
-          <statement_list>
-            <statement>
-              <output_stmt>
-                |-- 'emit' (Line 62, Col 5)
-                |-- '"' (Line 62, Col 10)
-                |-- 'Repeat' (Line 62, Col 11)
-                |-- '"' (Line 62, Col 17)
-                |-- ';' (Line 62, Col 18)
-          |-- '}' (Line 63, Col 1)
-    <statement>
-      <comment>
-        |-- '# 5. Loop (Iterative) Keywords: spin, halt, skip' (Line 65, Col 1)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 66, Col 1)
-        |-- 'num' (Line 66, Col 6)
-        |-- 'counter' (Line 66, Col 10)
-        |-- '=' (Line 66, Col 18)
-        |-- '0' (Line 66, Col 20)
-        |-- ';' (Line 66, Col 21)
+              <flow_stmt>
+                |-- 'halt' (Line 44, Col 5)
+                |-- ';' (Line 44, Col 9)
+          |-- '}' (Line 45, Col 1)
     <statement>
       <loop_stmt>
-        |-- 'spin' (Line 67, Col 1)
-        |-- '(' (Line 67, Col 6)
-        |-- 'counter' (Line 67, Col 7)
-        |-- '<' (Line 67, Col 15)
-        |-- '10' (Line 67, Col 17)
-        |-- 'times' (Line 67, Col 20)
-        |-- ')' (Line 67, Col 25)
+        |-- 'spin' (Line 46, Col 1)
+        |-- '(' (Line 46, Col 6)
+        |-- 'limit' (Line 46, Col 7)
+        |-- ')' (Line 46, Col 12)
         <block>
-          |-- '{' (Line 67, Col 27)
+          |-- '{' (Line 46, Col 14)
           <statement_list>
             <statement>
-              <assignment_stmt>
-                |-- 'counter' (Line 68, Col 5)
-                |-- '=' (Line 68, Col 13)
-                |-- 'counter' (Line 68, Col 15)
-                |-- '+' (Line 68, Col 23)
-                |-- '1' (Line 68, Col 25)
-                |-- ';' (Line 68, Col 26)
+              <comment>
+                |-- '#Data Type mismtatch' (Line 46, Col 16)
             <statement>
-              <conditional_stmt>
-                |-- 'if' (Line 70, Col 5)
-                |-- '(' (Line 70, Col 8)
-                |-- 'counter' (Line 70, Col 9)
-                |-- '==' (Line 70, Col 17)
-                |-- '2' (Line 70, Col 20)
-                |-- ')' (Line 70, Col 21)
-                <block>
-                  |-- '{' (Line 70, Col 23)
-                  <statement_list>
-                    <statement>
-                      <flow_stmt>
-                        |-- 'skip' (Line 71, Col 9)
-                        |-- ';' (Line 71, Col 13)
-                  |-- '}' (Line 72, Col 5)
+              <output_stmt>
+                |-- 'emit' (Line 47, Col 5)
+                |-- '"' (Line 47, Col 10)
+                |-- 'num is not a flag loop condition.' (Line 47, Col 11)
+                |-- '"' (Line 47, Col 44)
+                |-- ';' (Line 47, Col 45)
             <statement>
-              <conditional_stmt>
-                |-- 'if' (Line 74, Col 5)
-                |-- '(' (Line 74, Col 8)
-                |-- 'counter' (Line 74, Col 9)
-                |-- '==' (Line 74, Col 17)
-                |-- '8' (Line 74, Col 20)
-                |-- ')' (Line 74, Col 21)
-                <block>
-                  |-- '{' (Line 74, Col 23)
-                  <statement_list>
-                    <statement>
-                      <flow_stmt>
-                        |-- 'halt' (Line 75, Col 9)
-                        |-- ';' (Line 75, Col 13)
-                  |-- '}' (Line 76, Col 5)
-          |-- '}' (Line 77, Col 1)
+              <flow_stmt>
+                |-- 'halt' (Line 48, Col 5)
+                |-- ';' (Line 48, Col 9)
+          |-- '}' (Line 49, Col 1)
+    <statement>
+      <loop_stmt>
+        |-- 'spin' (Line 50, Col 1)
+        |-- '(' (Line 50, Col 6)
+        |-- 'label' (Line 50, Col 7)
+        |-- '<' (Line 50, Col 13)
+        |-- '3' (Line 50, Col 15)
+        |-- 'times' (Line 50, Col 17)
+        |-- ')' (Line 50, Col 22)
+        <block>
+          |-- '{' (Line 50, Col 24)
+          <statement_list>
+            <statement>
+              <comment>
+                |-- '#Data Type mismatch' (Line 50, Col 26)
+            <statement>
+              <output_stmt>
+                |-- 'emit' (Line 51, Col 5)
+                |-- '"' (Line 51, Col 10)
+                |-- 'text compared with num in loop' (Line 51, Col 11)
+                |-- '"' (Line 51, Col 41)
+                |-- ';' (Line 51, Col 42)
+            <statement>
+              <flow_stmt>
+                |-- 'halt' (Line 52, Col 5)
+                |-- ';' (Line 52, Col 9)
+          |-- '}' (Line 53, Col 1)
     <statement>
       <comment>
-        |-- '# 6. Function Keywords: routine, return' (Line 81, Col 1)
+        |-- '#7. DECLARATION STATEMENT' (Line 55, Col 1)
     <statement>
-      <routine_decl>
-        |-- 'routine' (Line 82, Col 1)
-        |-- 'compute_bonus' (Line 82, Col 9)
-        |-- '(' (Line 82, Col 22)
-        |-- 'num' (Line 82, Col 23)
-        |-- 'base_val' (Line 82, Col 27)
-        |-- ',' (Line 82, Col 35)
-        |-- 'dec' (Line 82, Col 37)
-        |-- 'multiplier' (Line 82, Col 41)
-        |-- ')' (Line 82, Col 51)
+      <declaration_stmt>
+        |-- 'hold' (Line 56, Col 1)
+        |-- 'num' (Line 56, Col 6)
+        |-- 'dup_var' (Line 56, Col 10)
+        |-- ';' (Line 56, Col 17)
+    <statement>
+      <comment>
+        |-- '#variable not used + duplicate' (Line 56, Col 19)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 57, Col 1)
+        |-- 'num' (Line 57, Col 6)
+        |-- 'dup_var' (Line 57, Col 10)
+        |-- ';' (Line 57, Col 17)
+    <statement>
+      <comment>
+        |-- '# data type mismatch' (Line 59, Col 1)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 60, Col 1)
+        |-- 'num' (Line 60, Col 6)
+        |-- 'bad_num' (Line 60, Col 10)
+        |-- '=' (Line 60, Col 18)
+        |-- '"' (Line 60, Col 20)
+        |-- 'hello' (Line 60, Col 21)
+        |-- '"' (Line 60, Col 26)
+        |-- ';' (Line 60, Col 27)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 61, Col 1)
+        |-- 'text' (Line 61, Col 6)
+        |-- 'bad_text' (Line 61, Col 11)
+        |-- '=' (Line 61, Col 20)
+        |-- '42' (Line 61, Col 22)
+        |-- ';' (Line 61, Col 24)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 62, Col 1)
+        |-- 'flag' (Line 62, Col 6)
+        |-- 'bad_flag' (Line 62, Col 11)
+        |-- '=' (Line 62, Col 20)
+        |-- '1' (Line 62, Col 22)
+        |-- ';' (Line 62, Col 23)
+    <statement>
+      <comment>
+        |-- '#num value instead of T/F' (Line 62, Col 25)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 63, Col 1)
+        |-- 'char' (Line 63, Col 6)
+        |-- 'bad_char' (Line 63, Col 11)
+        |-- '=' (Line 63, Col 20)
+        |-- '"' (Line 63, Col 22)
+        |-- 'x' (Line 63, Col 23)
+        |-- '"' (Line 63, Col 24)
+        |-- ';' (Line 63, Col 25)
+    <statement>
+      <comment>
+        |-- '#string quote for char' (Line 63, Col 27)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 64, Col 1)
+        |-- 'text' (Line 64, Col 6)
+        |-- 'bad_text_two' (Line 64, Col 11)
+        |-- '=' (Line 64, Col 24)
+        |-- ''' (Line 64, Col 26)
+        |-- 'x' (Line 64, Col 27)
+        |-- ''' (Line 64, Col 28)
+        |-- ';' (Line 64, Col 29)
+    <statement>
+      <comment>
+        |-- '#text but char only' (Line 64, Col 31)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 65, Col 1)
+        |-- 'num' (Line 65, Col 6)
+        |-- 'from_ghost' (Line 65, Col 10)
+        |-- '=' (Line 65, Col 21)
+        |-- 'ghost_decl' (Line 65, Col 23)
+        |-- '+' (Line 65, Col 34)
+        |-- '1' (Line 65, Col 36)
+        |-- ';' (Line 65, Col 37)
+    <statement>
+      <comment>
+        |-- '# Variable not declared' (Line 65, Col 38)
+    <statement>
+      <comment>
+        |-- '#8. ADDITIONAL: language rules for types and operators' (Line 67, Col 1)
+    <statement>
+      <output_stmt>
+        |-- 'emit' (Line 68, Col 1)
+        |-- 'userscore' (Line 68, Col 6)
+        |-- ';' (Line 68, Col 15)
+    <statement>
+      <comment>
+        |-- '#variable not declared (Case sensitive)' (Line 68, Col 17)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 70, Col 1)
+        |-- 'num' (Line 70, Col 6)
+        |-- 'half' (Line 70, Col 10)
+        |-- '=' (Line 70, Col 15)
+        |-- '10' (Line 70, Col 17)
+        |-- '/' (Line 70, Col 20)
+        |-- '2' (Line 70, Col 22)
+        |-- ';' (Line 70, Col 23)
+    <statement>
+      <comment>
+        |-- '#data type mismatch' (Line 70, Col 25)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 71, Col 1)
+        |-- 'num' (Line 71, Col 6)
+        |-- 'bad_mod' (Line 71, Col 10)
+        |-- '=' (Line 71, Col 18)
+        |-- '10' (Line 71, Col 20)
+        |-- '%' (Line 71, Col 23)
+        |-- '2.5' (Line 71, Col 25)
+        |-- ';' (Line 71, Col 28)
+    <statement>
+      <comment>
+        |-- '#data type mismatch' (Line 71, Col 30)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 72, Col 1)
+        |-- 'num' (Line 72, Col 6)
+        |-- 'bad_div' (Line 72, Col 10)
+        |-- '=' (Line 72, Col 18)
+        |-- '7.5' (Line 72, Col 20)
+        |-- 'div' (Line 72, Col 24)
+        |-- '2' (Line 72, Col 28)
+        |-- ';' (Line 72, Col 29)
+    <statement>
+      <comment>
+        |-- '#data type mismatch' (Line 72, Col 31)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 73, Col 1)
+        |-- 'num' (Line 73, Col 6)
+        |-- 'bad_pow' (Line 73, Col 10)
+        |-- '=' (Line 73, Col 18)
+        |-- '"' (Line 73, Col 20)
+        |-- 'a' (Line 73, Col 21)
+        |-- '"' (Line 73, Col 22)
+        |-- '^' (Line 73, Col 24)
+        |-- '2' (Line 73, Col 26)
+        |-- ';' (Line 73, Col 27)
+    <statement>
+      <comment>
+        |-- '#data type mismatch' (Line 73, Col 29)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 74, Col 1)
+        |-- 'flag' (Line 74, Col 6)
+        |-- 'bad_and' (Line 74, Col 11)
+        |-- '=' (Line 74, Col 19)
+        |-- 'score' (Line 74, Col 21)
+        |-- 'AND' (Line 74, Col 27)
+        |-- 'limit' (Line 74, Col 31)
+        |-- ';' (Line 74, Col 36)
+    <statement>
+      <comment>
+        |-- '#data type mismatch' (Line 74, Col 38)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 75, Col 1)
+        |-- 'flag' (Line 75, Col 6)
+        |-- 'bad_not' (Line 75, Col 11)
+        |-- '=' (Line 75, Col 19)
+        |-- 'NOT' (Line 75, Col 21)
+        |-- 'score' (Line 75, Col 25)
+        |-- ';' (Line 75, Col 30)
+    <statement>
+      <comment>
+        |-- '#data type mismatch' (Line 75, Col 32)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 76, Col 1)
+        |-- 'num' (Line 76, Col 6)
+        |-- 'bad_neg' (Line 76, Col 10)
+        |-- '=' (Line 76, Col 18)
+        |-- '-' (Line 76, Col 20)
+        |-- 'label' (Line 76, Col 21)
+        |-- ';' (Line 76, Col 26)
+    <statement>
+      <comment>
+        |-- '#data type mismatch' (Line 76, Col 28)
+    <statement>
+      <assignment_stmt>
+        |-- 'limit' (Line 77, Col 1)
+        |-- '=' (Line 77, Col 7)
+        |-- '200' (Line 77, Col 9)
+        |-- ';' (Line 77, Col 12)
+    <statement>
+      <comment>
+        |-- '#fixed variable' (Line 77, Col 14)
+    <statement>
+      <declaration_stmt>
+        |-- 'hold' (Line 79, Col 1)
+        |-- 'num' (Line 79, Col 6)
+        |-- 'fresh' (Line 79, Col 10)
+        |-- ';' (Line 79, Col 15)
+    <statement>
+      <comment>
+        |-- '#variable not declared' (Line 79, Col 17)
+    <statement>
+      <output_stmt>
+        |-- 'emit' (Line 80, Col 1)
+        |-- 'fresh' (Line 80, Col 6)
+        |-- ';' (Line 80, Col 11)
+    <statement>
+      <output_stmt>
+        |-- 'emit' (Line 81, Col 1)
+        |-- 'items' (Line 81, Col 6)
+        |-- ';' (Line 81, Col 11)
+    <statement>
+      <comment>
+        |-- '#variable not declared' (Line 81, Col 13)
+    <statement>
+      <output_stmt>
+        |-- 'emit' (Line 82, Col 1)
+        |-- 'score' (Line 82, Col 6)
+        |-- '[' (Line 82, Col 11)
+        |-- '0' (Line 82, Col 12)
+        |-- ']' (Line 82, Col 13)
+        |-- ';' (Line 82, Col 14)
+    <statement>
+      <comment>
+        |-- '#Semantic Error' (Line 82, Col 16)
+    <statement>
+      <output_stmt>
+        |-- 'emit' (Line 83, Col 1)
+        |-- 'items' (Line 83, Col 6)
+        |-- '[' (Line 83, Col 11)
+        |-- '"' (Line 83, Col 12)
+        |-- 'a' (Line 83, Col 13)
+        |-- '"' (Line 83, Col 14)
+        |-- ']' (Line 83, Col 15)
+        |-- ';' (Line 83, Col 16)
+    <statement>
+      <comment>
+        |-- '#semantic error' (Line 83, Col 18)
+    <statement>
+      <conditional_stmt>
+        |-- 'if' (Line 85, Col 1)
+        |-- '(' (Line 85, Col 4)
+        |-- 'score' (Line 85, Col 5)
+        |-- '>' (Line 85, Col 11)
+        |-- '0' (Line 85, Col 13)
+        |-- ')' (Line 85, Col 14)
         <block>
-          |-- '{' (Line 82, Col 53)
+          |-- '{' (Line 85, Col 16)
           <statement_list>
             <statement>
               <declaration_stmt>
-                |-- 'hold' (Line 83, Col 5)
-                |-- 'dec' (Line 83, Col 10)
-                |-- 'adjusted_val' (Line 83, Col 14)
-                |-- '=' (Line 83, Col 27)
-                |-- 'base_val' (Line 83, Col 29)
-                |-- '*' (Line 83, Col 38)
-                |-- 'multiplier' (Line 83, Col 40)
-                |-- ';' (Line 83, Col 50)
+                |-- 'hold' (Line 86, Col 5)
+                |-- 'num' (Line 86, Col 10)
+                |-- 'inner_var' (Line 86, Col 14)
+                |-- '=' (Line 86, Col 24)
+                |-- '1' (Line 86, Col 26)
+                |-- ';' (Line 86, Col 27)
             <statement>
-              <flow_stmt>
-                |-- 'return' (Line 84, Col 5)
-                |-- 'adjusted_val' (Line 84, Col 12)
-                |-- ';' (Line 84, Col 24)
-          |-- '}' (Line 85, Col 1)
+              <output_stmt>
+                |-- 'emit' (Line 87, Col 5)
+                |-- 'inner_var' (Line 87, Col 10)
+                |-- ';' (Line 87, Col 19)
+          |-- '}' (Line 88, Col 1)
+    <statement>
+      <output_stmt>
+        |-- 'emit' (Line 89, Col 1)
+        |-- 'inner_var' (Line 89, Col 6)
+        |-- ';' (Line 89, Col 15)
     <statement>
       <comment>
-        |-- '# Plain Assignment Statements Verification' (Line 87, Col 1)
-    <statement>
-      <assignment_stmt>
-        |-- 'gpa' (Line 88, Col 1)
-        |-- '=' (Line 88, Col 5)
-        |-- '1.25' (Line 88, Col 7)
-        |-- ';' (Line 88, Col 11)
-    <statement>
-      <assignment_stmt>
-        |-- 'adjusted_val' (Line 89, Col 1)
-        |-- '=' (Line 89, Col 14)
-        |-- 'base_val' (Line 89, Col 16)
-        |-- ';' (Line 89, Col 24)
-    <statement>
-      <assignment_stmt>
-        |-- 'counter' (Line 90, Col 1)
-        |-- '=' (Line 90, Col 9)
-        |-- 'counter' (Line 90, Col 11)
-        |-- '+' (Line 90, Col 19)
-        |-- '1' (Line 90, Col 21)
-        |-- ';' (Line 90, Col 22)
-    <statement>
-      <comment>
-        |-- '# 7. Free-Field Format Verification' (Line 92, Col 1)
-    <statement>
-      <declaration_stmt>
-        |-- 'hold' (Line 93, Col 1)
-        |-- 'num' (Line 93, Col 8)
-        |-- 'spaced_val' (Line 93, Col 15)
-        |-- '=' (Line 94, Col 28)
-        |-- '100' (Line 95, Col 5)
-        |-- '+' (Line 95, Col 11)
-        |-- '200' (Line 96, Col 5)
-        |-- ';' (Line 96, Col 11)
-    <statement>
-      <comment>
-        |-- '# 8. Nested Loops' (Line 98, Col 1)
-    <statement>
-      <loop_stmt>
-        |-- 'spin' (Line 99, Col 1)
-        |-- '(' (Line 99, Col 6)
-        |-- '5' (Line 99, Col 7)
-        |-- 'times' (Line 99, Col 9)
-        |-- ')' (Line 99, Col 14)
-        <block>
-          |-- '{' (Line 99, Col 16)
-          <statement_list>
-            <statement>
-              <loop_stmt>
-                |-- 'spin' (Line 100, Col 5)
-                |-- '(' (Line 100, Col 10)
-                |-- '3' (Line 100, Col 11)
-                |-- 'times' (Line 100, Col 13)
-                |-- ')' (Line 100, Col 18)
-                <block>
-                  |-- '{' (Line 100, Col 20)
-                  <statement_list>
-                    <statement>
-                      <output_stmt>
-                        |-- 'emit' (Line 101, Col 9)
-                        |-- '"' (Line 101, Col 14)
-                        |-- 'Hello' (Line 101, Col 15)
-                        |-- '"' (Line 101, Col 20)
-                        |-- ';' (Line 101, Col 21)
-                  |-- '}' (Line 102, Col 5)
-          |-- '}' (Line 103, Col 1)
+        |-- '#variable outside of routine (or simply function)' (Line 89, Col 17)

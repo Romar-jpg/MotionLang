@@ -13,6 +13,8 @@ SourceStream *lexer_stream = NULL; // The global stream pointer
 // Global coordinate trackers expected by Module 2
 int current_line = 1;    
 int current_column = 0; 
+static int previous_line = 1;
+static int previous_column = 0;
 
 static Token pending_tokens[2];
 static int pending_count = 0;
@@ -27,6 +29,8 @@ static void queue_token(Token tok) {
 // Wrapper to fetch char and sync coordinates from Module 1
 int getNextChar(void) {
     if (!lexer_stream) return EOF;
+    previous_line = lexer_stream->current_line;
+    previous_column = lexer_stream->current_column;
     int c = next_char(lexer_stream);
     current_line = lexer_stream->current_line;
     current_column = lexer_stream->current_column;
@@ -40,10 +44,10 @@ void ungetChar(int c) {
     // Utilize Module 1's peek buffer to "un-get" the character
     lexer_stream->peek_buffer = (char)c;
     lexer_stream->has_peeked = 1;
-    
-    // Reverse the column coordinate by 1 so it isn't double-counted
-    lexer_stream->current_column--;
-    current_column = lexer_stream->current_column;
+    lexer_stream->current_line = previous_line;
+    lexer_stream->current_column = previous_column;
+    current_line = previous_line;
+    current_column = previous_column;
 }
 
 // ============================================================================
@@ -375,12 +379,6 @@ Token getNextToken(void) {
 
     // Blanks 
     while (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
-        if (c == '\n') {
-            current_line++;
-            current_column = 1;
-        } else {
-            current_column++;
-        }
         c = getNextChar();
         
         if (c == EOF) {
@@ -414,11 +412,9 @@ int start_col = current_column;
 
         // Delimiters & Brackets
         case '(': 
-            current_column++; 
             return createToken(TOKEN_LPAREN, "(", current_line, start_col);
 
         case ')': 
-            current_column++; 
             return createToken(TOKEN_RPAREN, ")", current_line, start_col);
 
         // Left Bracket OR Multi-Line Comment ([# ... #]) Dispatch
@@ -428,95 +424,75 @@ int start_col = current_column;
                 return handle_comment(1, current_line, start_col);
             }
             if (next != EOF) ungetChar(next);
-            current_column++; 
             return createToken(TOKEN_LBRACKET, "[", current_line, start_col);
         }
 
         case ']': 
-            current_column++; 
             return createToken(TOKEN_RBRACKET, "]", current_line, start_col);
 
         case '{': 
-            current_column++; 
             return createToken(TOKEN_LBRACE, "{", current_line, start_col);
 
         case '}': 
-            current_column++; 
             return createToken(TOKEN_RBRACE, "}", current_line, start_col);
 
         case ',': 
-            current_column++; 
             return createToken(TOKEN_COMMA, ",", current_line, start_col);
 
         case ';': 
-            current_column++; 
             return createToken(TOKEN_SEMICOLON, ";", current_line, start_col);
 
         // Operations Symbols 
         // Arithmetic Operators
         case '+': 
-            current_column++; 
             return createToken(TOKEN_PLUS, "+", current_line, start_col);
 
         case '-': 
-            current_column++; 
             return createToken(TOKEN_MINUS, "-", current_line, start_col);
 
         case '*': 
-            current_column++; 
             return createToken(TOKEN_STAR, "*", current_line, start_col);
 
         case '/': 
-            current_column++; 
             return createToken(TOKEN_SLASH, "/", current_line, start_col);
 
         case '%': 
-            current_column++; 
             return createToken(TOKEN_MODULO, "%", current_line, start_col);
             
         case '^': 
-            current_column++; 
             return createToken(TOKEN_CARET, "^", current_line, start_col);
 
         // Relational Operators
         case '=': {
             int next = getNextChar();
             if (next == '=') {
-                current_column += 2;
                 return createToken(TOKEN_EQUAL, "==", current_line, start_col);
             }
             if (next != EOF) ungetChar(next);
-            current_column++;
             return createToken(TOKEN_ASSIGN, "=", current_line, start_col);
         }
         case '<': {
             int next = getNextChar();
             if (next == '=') {
-                current_column += 2;
                 return createToken(TOKEN_LESS_EQUAL, "<=", current_line, start_col);
             }
             if (next != EOF) ungetChar(next);
-            current_column++;
             return createToken(TOKEN_LESS, "<", current_line, start_col);
         }
         case '>': {
             int next = getNextChar();
             if (next == '=') {
-                current_column += 2;
                 return createToken(TOKEN_GREATER_EQUAL, ">=", current_line, start_col);
             }
             if (next != EOF) ungetChar(next);
-            current_column++;
             return createToken(TOKEN_GREATER, ">", current_line, start_col);
         }
         case '!': {
             int next = getNextChar();
             if (next == '=') {
-                current_column += 2;
                 return createToken(TOKEN_NOT_EQUAL, "!=", current_line, start_col);
             }
             if (next != EOF) ungetChar(next);
-            current_column++;
             return createToken(TOKEN_NOT, "!", current_line, start_col);
         }
 
@@ -524,7 +500,6 @@ int start_col = current_column;
         // If a character is not recognized, an error will occur and it would return TOKEN_UNKNOWN
         default: {
             char lexeme[2] = { (char)c, '\0' };
-            current_column++;
             fprintf(stderr, "Lexical Error: Unexpected character '%c' at line %d, column %d\n", c, current_line, start_col);
             return createToken(TOKEN_UNKNOWN, lexeme, current_line, start_col);
         }
