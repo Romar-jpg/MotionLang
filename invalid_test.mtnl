@@ -38,7 +38,7 @@ emit ;
 
 # 5. CONDITIONAL (if / else if / else) ERRORS
 # Missing parentheses around condition
-if age >= 18 {
+if age >= 18 {.
     emit "Missing parens";
 }
 

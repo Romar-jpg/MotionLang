@@ -45,29 +45,31 @@ mingw32-make motionlang_parser
 ```
 The parser target uses the statement and expression modules listed in the `Makefile`.
 
-The semantic engine is linked into this parser target. Statement and expression implementations should include `motionlang_semantic.h` and use the shared `SemanticTable` APIs to declare and resolve names, validate expression types, report diagnostics, and export `Semantic_Symbol_Table.txt`. The parser driver and individual grammar modules must initialize the table and call the semantic helpers; linking the engine alone does not run semantic analysis.
+The parser target includes the semantic engine. The parser driver initializes the shared `SemanticTable`, and the statement/expression modules use it to resolve names, validate types, report diagnostics, and export `Semantic_Symbol_Table.txt`.
 
 ### 4. Run Phase 3: Semantic Analyzer
-Run the same valid source through the lexer, syntax parser, and semantic analyzer. Each run of the lexer overwrites `Symbol Table.txt`, so complete all three steps before testing another source.
+Semantic analysis runs as part of `motionlang_parser.exe`; a separate semantic executable is not needed for the normal workflow. Each run of the lexer overwrites `Symbol Table.txt`, so complete all steps for one source before testing another.
 
 **Valid semantic test:**
 ```bash
 mingw32-make
 .\motionlang_lexer.exe valid_test.mtnl
 .\motionlang_parser.exe "Symbol Table.txt"
-.\motionlang_semantic.exe "Symbol Table.txt"
 ```
 
 **Invalid semantic test:**
 ```bash
 .\motionlang_lexer.exe semantic_invalid.mtnl
 .\motionlang_parser.exe "Symbol Table.txt"
-.\motionlang_semantic.exe "Symbol Table.txt"
 ```
-`semantic_invalid.mtnl` should contain semantic mistakes but valid syntax, so the parser can finish and the semantic analyzer can report them. Use `invalid_test.mtnl` for syntax-error recovery tests; its syntax errors prevent it from being a clean semantic test. The semantic analyzer should write `Semantic_Symbol_Table.txt` with the results.
+`semantic_invalid.mtnl` should contain semantic mistakes but valid syntax, allowing the parser to report semantic errors and export `Semantic_Symbol_Table.txt`. 
 
-**Build note:** `mingw32-make` builds `motionlang_semantic.exe` from `motionlang_semantic_main.c`, `motionlang_semantic.c`, and the parser modules. The temporary driver checks syntax, initializes the semantic table, and exports `Semantic_Symbol_Table.txt`. Until the statement and expression modules call the semantic APIs, the export may be empty and semantic errors will not be detected; the executable prints an integration notice and returns exit code `2` to indicate that semantic analysis is incomplete.
+Use `invalid_test.mtnl` for syntax-error recovery tests; when syntax errors occur, semantic export is skipped.
 
+**Invalid syntax test ONLY:**
+```bash
+.\motionlang_lexer.exe invalid_test.mtnl
+.\motionlang_parser.exe "Symbol Table.txt"
 
 > **NOTE:** Every time may na-change sa code, you must **COMPILE** the project first before running the executable para mag-take effect yung changes.
 ---
